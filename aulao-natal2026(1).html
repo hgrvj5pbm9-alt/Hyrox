@@ -45,6 +45,12 @@
 :fullscreen .view.active{flex:1;display:flex;flex-direction:column}
 :fullscreen .view.active[data-page="2"],:fullscreen .view.active[data-page="3"],:fullscreen .view.active[data-page="5"]{height:100%}
 :fullscreen .view.active[data-page="2"] .workoutcards,:fullscreen .view.active[data-page="3"] .zonegrid,:fullscreen .view.active[data-page="5"] .coolcards{flex:1 1 auto;min-height:0;align-items:stretch}
+:fullscreen .view.active[data-page="2"] .exercise{min-height:clamp(190px,28vh,300px);padding:clamp(22px,3.2vh,40px) clamp(16px,2vw,28px);gap:clamp(10px,1.5vh,20px)}
+:fullscreen .view.active[data-page="2"] .exercise .num{font-size:clamp(17px,1.5vw,25px)}
+:fullscreen .view.active[data-page="2"] .exercise .name{font-size:clamp(24px,2.3vw,38px);line-height:1.2}
+:fullscreen .view.active[data-page="2"] .exercise .desc{font-size:clamp(14px,1.2vw,19px)}
+:fullscreen .view.active[data-page="3"] .timerbox{padding:clamp(14px,2vh,24px) 18px}
+:fullscreen .view.active[data-page="3"] .timerbox .digits{font-size:clamp(96px,15vh,165px)!important;line-height:1!important}
 :fullscreen .view.active[data-page="2"] .timerbox,:fullscreen .view.active[data-page="3"] .timerbox,:fullscreen .view.active[data-page="5"] .timerbox{margin-top:auto}
 </style></head><body>
 <header><div class="logo"><img id="ciaLogo" src="logo-cia.png" alt="Companhia Athletica"><div class="fallback">Companhia<br>Athletica</div></div><div class="brand"><strong>HYROX TRAINING CLUB</strong><small>MANAUS • STUDIO 5</small></div><div class="headbuttons"><button type="button" class="btn" id="hub">⌂ HUB</button><button type="button" class="btn" id="sound">◖ SOM OFF</button><button type="button" class="btn" id="fullscreen">⛶ TELA CHEIA</button></div></header>
