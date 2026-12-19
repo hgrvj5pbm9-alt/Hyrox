@@ -61,10 +61,10 @@
     <div class="grid four" style="width:min(900px,100%)">
       <div class="metric"><b>03:20</b>WARM UP (5X)</div>
       <div class="metric"><b>35 MIN</b>PARTNER WORK</div>
-      <div class="metric"><b>08:00</b>LAST TEAM STANDING</div>
+      <div class="metric"><b>06:00</b>LAST TEAM STANDING</div>
       <div class="metric"><b>05:00</b>COOLDOWN</div>
     </div>
-    <p class="note">Warm up 30s/10s (5 rounds) • Partner Work 8 min Work / 1 min Rest (4 rounds) • Last Team Standing 08:00</p>
+    <p class="note">Warm up 30s/10s (5 rounds) • Partner Work 6 min Work / 1 min Rest (4 rounds) • Last Team Standing 06:00</p>
   </div>
 </section>
 <section class="view" data-page="1"><div class="titleline"><div><div class="kicker">AULÃO DE NATAL • STUDIO 5</div><h1>TREINO AULÃO DE NATAL #1 – TS</h1></div><div class="badges"><span class="badge">AULÃO DE NATAL 🎄</span><span class="badge">VERMELHO • VERDE • OURO</span><span class="badge">PARTNER WORK • 35 MIN</span><span class="badge">4 ZONAS • 4 ROUNDS</span><span class="badge">LAST TEAM STANDING</span></div></div><div class="sectiontag">ORIENTAÇÕES DO COACH</div><div class="grid three" style="margin-top:10px"><div class="card info"><div class="eyebrow">INTENSIDADE</div><div class="big">RPE 7</div><p>Ritmo consistente em dupla nos ergômetros e corrida, mantendo técnica limpa nos movimentos de força, tração e core.</p></div><div class="card info"><div class="eyebrow">FORMATO</div><div class="big">8M / 1M • 4X</div><p>4 rounds de 08:00 de trabalho e 01:10 de descanso entre séries, com 4 zonas em formato Partner Work.</p></div><div class="card info"><div class="eyebrow">CAPACIDADE STUDIO 5</div><div class="big">1–40<br>ATLETAS</div><p>Organização em duplas/equipes com rodízio nas 4 zonas. Acima de 32 atletas exige atenção ao espaço.</p></div><div class="card info"><div class="eyebrow">WARM UP</div><div class="big">30s / 10s</div><p>5 rounds • Walkout Pushup, Good Mornings, Sumo Squats, Overhead Situp e 90–90 Transitions.</p></div><div class="card info"><div class="eyebrow">DESAFIO FINAL</div><div class="big">08:00</div><p>LAST TEAM STANDING: maior distância acumulada no Straight Arm Overhand Sled Push • 4 grupos • máx. 10 pessoas por grupo.</p></div><div class="card info"><div class="eyebrow">FLUXO</div><div class="big">LATERAL</div><p>Deslocamento pelas laterais; não cruzar a faixa central dos Sleds nem a área de arremesso de Wall Balls.</p></div></div></section>
@@ -73,12 +73,12 @@
 <section class="view" data-page="4"><div class="roundinfo"><div><div class="sectiontag">PARTNER WORK • 35 MIN</div><div class="sectiontitle">8 MIN WORK / 1:10 REST • 4 ROUNDS • 4 ZONAS</div></div><div class="roundcontrols"><span id="mainround" class="sectiontag">ROUND 1/4</span><button type="button" class="btn go" id="nextStationBtn">↻ PRÓXIMO ROUND / ZONA</button><button type="button" class="btn" id="resetStationBtn">RESET</button></div></div><div class="zonegrid" id="zonecards"></div><div class="timerbox" id="timermain"><div class="phase" id="mainphase">● TRABALHO (08:00)</div><div class="sub" id="mainlabel">ROUND 1/4 • TRABALHO 08:00 • DESCANSO 01:10</div><div class="digits" id="maindigits">08:00</div><div class="bar"><div class="barfill" id="mainbar"></div></div><div class="sub" id="mainremain">ROUND 1/4 • 4 ROUNDS DE 08:00 WORK / 01:10 REST</div></div></section>
 <section class="view" data-page="5">
   <div class="sectiontag">TEAM CHALLENGE • AULÃO DE NATAL</div>
-  <div class="sectiontitle">LAST TEAM STANDING • 08:00</div>
-  <div class="challengeheadline">MAIOR DISTÂNCIA EM 8 MINUTOS</div>
-  <div class="challengedesc">STRAIGHT ARM OVERHAND SLED PUSH • 4 GRUPOS • ATÉ 10 PESSOAS POR GRUPO • 4 PISTAS • 1 ATLETA POR PISTA</div>
+  <div class="sectiontitle">LAST TEAM STANDING • 06:00</div>
+  <div class="challengeheadline">MAIOR DISTÂNCIA EM 6 MINUTOS</div>
+  <div class="challengedesc">STRAIGHT ARM OVERHAND SLED PUSH • 4 GRUPOS • ATÉ 8 PESSOAS POR GRUPO • 4 PISTAS • 1 ATLETA POR PISTA</div>
   <div class="timerbox" id="timerchallenge">
     <div class="phase" id="challengephase">● TRABALHO</div>
-    <div class="digits" id="challengedigits">08:00</div>
+    <div class="digits" id="challengedigits">06:00</div>
     <div class="bar"><div class="barfill" id="challengebar"></div></div>
   </div>
   <div class="spacer"></div>
@@ -102,7 +102,7 @@ const zones=[
 const defs={
   warm:{durations:[30,10],count:5,round:0,phase:0,remaining:30,running:false},
   main:{durations:[480,70],count:4,round:0,phase:0,remaining:480,running:false},
-  challenge:{durations:[480],count:1,round:0,phase:0,remaining:480,running:false},
+  challenge:{durations:[360],count:1,round:0,phase:0,remaining:360,running:false},
   cool:{durations:[60],count:5,round:0,phase:0,remaining:60,running:false}
 };
 const pageKeys={3:'warm',4:'main',5:'challenge',6:'cool'};
