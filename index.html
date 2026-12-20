@@ -1210,6 +1210,212 @@ h1{
   .foundationPage[style*="display: block"] .workoutControls{flex:0 0 auto;}
 }
 
+
+/* ===================================================
+   MELHORIA: PERSONALIZADOS + AULAS TEMÁTICAS
+=================================================== */
+.hubThematicBar{
+  margin-top:20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  background:linear-gradient(135deg,rgba(255,215,0,.09),rgba(18,22,29,.96));
+  border:1px solid rgba(255,215,0,.28);
+  border-radius:16px;
+  padding:18px 22px;
+}
+.hubThematicTitle{
+  font-size:15px;
+  font-weight:1000;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#FFD700;
+}
+.hubThematicDesc{
+  font-size:13px;
+  color:#b6c0ce;
+  margin-top:4px;
+}
+.sectionToolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:14px 0 18px;
+}
+.filterPills{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.filterPill{
+  background:#151921;
+  border:1px solid #2b3240;
+  color:#cfd7e3;
+  padding:8px 14px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.filterPill:hover,.filterPill.active{
+  background:rgba(255,215,0,.15);
+  border-color:#FFD700;
+  color:#FFD700;
+}
+.searchBox{
+  background:#11151c;
+  border:1px solid #2b3240;
+  color:#fff;
+  padding:9px 14px;
+  border-radius:10px;
+  font-size:13px;
+  min-width:220px;
+  outline:none;
+}
+.searchBox:focus{border-color:#FFD700;}
+.catalogGrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:14px;
+}
+.catalogCard{
+  background:linear-gradient(180deg,#161b24,#11151d);
+  border:1px solid #262e3d;
+  border-radius:14px;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:14px;
+  transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;
+  text-align:left;
+}
+.catalogCard:hover{
+  transform:translateY(-2px);
+  border-color:rgba(255,215,0,.65);
+  box-shadow:0 10px 26px rgba(0,0,0,.35);
+}
+.catalogTagRow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:8px;
+}
+.catalogBadge{
+  font-size:10px;
+  font-weight:1000;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:4px 9px;
+  border-radius:999px;
+  background:rgba(255,215,0,.12);
+  color:#FFD700;
+  border:1px solid rgba(255,215,0,.3);
+}
+.catalogBadge.pink{background:rgba(244,114,182,.14);color:#f9a8d4;border-color:rgba(244,114,182,.35);}
+.catalogBadge.blue{background:rgba(56,189,248,.14);color:#7dd3fc;border-color:rgba(56,189,248,.35);}
+.catalogBadge.orange{background:rgba(251,146,60,.14);color:#fdba74;border-color:rgba(251,146,60,.35);}
+.catalogBadge.green{background:rgba(52,211,153,.14);color:#6ee7b7;border-color:rgba(52,211,153,.35);}
+.catalogTitle{
+  font-size:17px;
+  font-weight:1000;
+  color:#fff;
+  line-height:1.25;
+}
+.catalogMeta{
+  font-size:12px;
+  color:#9aa4b2;
+  margin-top:6px;
+  line-height:1.4;
+}
+.catalogActions{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  border-top:1px solid rgba(255,255,255,.06);
+  padding-top:12px;
+}
+.miniBtn{
+  background:#1c2330;
+  border:1px solid #303b4f;
+  color:#e5ebf4;
+  padding:7px 11px;
+  border-radius:8px;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.miniBtn:hover{border-color:#FFD700;color:#FFD700;}
+.miniBtn.primary{
+  background:#FFD700;
+  border-color:#FFD700;
+  color:#0c0f14;
+}
+.miniBtn.primary:hover{background:#ffe347;color:#000;}
+.thematicStage{
+  margin-top:18px;
+  background:#11151d;
+  border:1px solid rgba(255,215,0,.32);
+  border-radius:16px;
+  overflow:hidden;
+}
+.thematicStageBar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:12px 16px;
+  background:#171c26;
+  border-bottom:1px solid #262e3d;
+}
+.thematicStageTitle{
+  font-size:13px;
+  font-weight:1000;
+  color:#FFD700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.thematicFrameWrap{
+  width:100%;
+  height:72vh;
+  min-height:460px;
+  background:#0b0e14;
+  position:relative;
+}
+.thematicFrame{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+}
+.thematicFallback{
+  padding:24px;
+  color:#dce3ee;
+  line-height:1.55;
+}
+.thematicFallback code{
+  background:#1b2230;
+  padding:2px 6px;
+  border-radius:6px;
+  color:#FFD700;
+}
+
 </style>
 </head>
 
@@ -1331,6 +1537,21 @@ h1{
 
   </div>
 
+  <div class="hubThematicBar">
+    <div>
+      <div class="hubThematicTitle">★ AULAS TEMÁTICAS • STUDIO 5</div>
+      <div class="hubThematicDesc">Halloween • Outubro Rosa • Novembro Azul • Natal • Ano Novo — abra direto no Hub ou vincule seus arquivos HTML.</div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="topButton" style="border-color:#FFD700;color:#FFD700;" onclick="openThematic('home')">
+        🎭 AULAS TEMÁTICAS
+      </button>
+      <button class="topButton" onclick="openCustom('home')">
+        ⚡ PERSONALIZADOS
+      </button>
+    </div>
+  </div>
+
 </section>
 
 
@@ -1390,55 +1611,84 @@ h1{
 
 <section id="customPage" class="customPage">
 
-  <div class="back" onclick="backToWeek()">
-    ← VOLTAR PARA A SEMANA
+  <div class="back" onclick="backFromCustom()">
+    ← VOLTAR
   </div>
 
-  <div class="eyebrow" id="customWeek">SEMANA</div>
+  <div class="eyebrow" id="customWeek">BIBLIOTECA DE COACH • STUDIO 5</div>
 
   <h1>TREINOS PERSONALIZADOS</h1>
 
-  <div class="customEmpty" style="align-items:stretch;justify-content:flex-start;padding:24px;">
-    <div style="width:min(980px,100%);margin:0 auto;">
-      <div style="font-size:13px;font-weight:1000;letter-spacing:.12em;color:#FFD700;margin-bottom:12px;">BIBLIOTECA DOS COACHES • STUDIO 5</div>
-      <div class="dayCard" onclick="openCustom1()" style="cursor:pointer;text-align:left;">
-        <div>
-          <div class="dayName">PERSONALIZADO #1</div>
-          <div class="workoutName">TREINO DE FUNDAMENTOS HX8 #3 – TS</div>
-          <div class="workoutMeta">RPE 8 • 52 MIN • 1–32 ATLETAS • 8 ZONAS</div>
+  <div class="customEmpty" style="align-items:stretch;justify-content:flex-start;padding:20px;">
+    <div style="width:min(1080px,100%);margin:0 auto;">
+      <div class="sectionToolbar">
+        <div class="filterPills" id="customFilterPills">
+          <button class="filterPill active" data-filter="all" onclick="setCustomFilter('all', this)">TODOS (8)</button>
+          <button class="filterPill" data-filter="8zonas" onclick="setCustomFilter('8zonas', this)">8 ZONAS</button>
+          <button class="filterPill" data-filter="5zonas" onclick="setCustomFilter('5zonas', this)">5 ZONAS A/B</button>
+          <button class="filterPill" data-filter="fadiga" onclick="setCustomFilter('fadiga', this)">FADIGA &amp; CHALLENGE</button>
+          <button class="filterPill" data-filter="externo" onclick="setCustomFilter('externo', this)">LINK EXTERNO</button>
         </div>
-        <div class="arrow">›</div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <input id="customSearch" class="searchBox" type="search" placeholder="Buscar personalizado ou foco..." oninput="renderCustomCatalog()">
+          <button class="miniBtn primary" onclick="openThematic('custom')">🎭 AULAS TEMÁTICAS →</button>
+        </div>
       </div>
-      <div class="dayCard" onclick="openCustom2()" style="cursor:pointer;text-align:left;margin-top:12px;">
-        <div>
-          <div class="dayName">PERSONALIZADO #2</div>
-          <div class="workoutName">HYROX FOUNDATION – POWER ENDURANCE #3</div>
-          <div class="workoutMeta">RPE 8 • 46:40 • 1–32 ATLETAS • 5 ZONAS A/B</div>
+
+      <div id="customCatalogGrid" class="catalogGrid"></div>
+
+      <p style="color:#9aa4b2;margin-top:18px;line-height:1.5;font-size:13px;">
+        Área independente da programação oficial. Os Personalizados #1 a #7 abrem diretamente no painel de slides e timers do Studio 5, e o #8 mantém integração com <code style="color:#FFD700;">./personalizado-08.html</code>.
+      </p>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ===================================================
+     AULAS TEMÁTICAS
+=================================================== -->
+
+<section id="thematicPage" class="customPage">
+
+  <div class="back" onclick="backFromThematic()">
+    ← VOLTAR
+  </div>
+
+  <div class="eyebrow">PROGRAMAÇÃO ESPECIAL • STUDIO 5</div>
+
+  <h1>AULAS TEMÁTICAS</h1>
+
+  <div class="customEmpty" style="align-items:stretch;justify-content:flex-start;padding:20px;">
+    <div style="width:min(1120px,100%);margin:0 auto;">
+      <div class="sectionToolbar">
+        <div class="filterPills" id="thematicFilterPills">
+          <button class="filterPill active" data-tfilter="all" onclick="setThematicFilter('all', this)">TODAS (5)</button>
+          <button class="filterPill" data-tfilter="halloween" onclick="setThematicFilter('halloween', this)">🎃 HALLOWEEN</button>
+          <button class="filterPill" data-tfilter="outubro-rosa" onclick="setThematicFilter('outubro-rosa', this)">🎀 OUTUBRO ROSA</button>
+          <button class="filterPill" data-tfilter="novembro-azul" onclick="setThematicFilter('novembro-azul', this)">💙 NOVEMBRO AZUL</button>
+          <button class="filterPill" data-tfilter="natal" onclick="setThematicFilter('natal', this)">🎄 NATAL</button>
+          <button class="filterPill" data-tfilter="ano-novo" onclick="setThematicFilter('ano-novo', this)">🎆 ANO NOVO</button>
         </div>
-        <div class="arrow">›</div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <input id="thematicSearch" class="searchBox" type="search" placeholder="Buscar aula temática..." oninput="renderThematicCatalog()">
+          <button class="miniBtn" onclick="openCustom('thematic')">⚡ PERSONALIZADOS</button>
+        </div>
       </div>
-      <div class="dayCard" onclick="openCustom3()" style="cursor:pointer;text-align:left;margin-top:12px;">
-        <div>
-          <div class="dayName">PERSONALIZADO #3</div>
-          <div class="workoutName">TREINO DE FUNDAMENTOS HX8 #4 – TS</div>
-          <div class="workoutMeta">RPE 8 • 49 MIN • 1–32 ATLETAS • 8 ZONAS</div>
+
+      <div id="thematicCatalogGrid" class="catalogGrid"></div>
+
+      <div id="thematicStage" class="thematicStage" style="display:none;">
+        <div class="thematicStageBar">
+          <div id="thematicStageTitle" class="thematicStageTitle">AULA TEMÁTICA ATIVA</div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <a id="thematicExternalLink" class="miniBtn" href="#" target="_blank" rel="noopener">↗ ABRIR EM NOVA ABA</a>
+            <button class="miniBtn" onclick="closeThematicPlayer()">✕ FECHAR VISUALIZADOR</button>
+          </div>
         </div>
-        <div class="arrow">›</div>
+        <div id="thematicStageBody" class="thematicFrameWrap"></div>
       </div>
-      <div class="dayCard" onclick="openCustom4()" style="cursor:pointer;text-align:left;margin-top:12px;"><div><div class="dayName">PERSONALIZADO #4</div><div class="workoutName">TREINO DE FUNDAMENTOS #9 TS</div><div class="workoutMeta">RPE 8 • 52 MIN • 1–32 ATLETAS • 5 ZONAS A/B</div></div><div class="arrow">›</div></div>
-      <div class="dayCard" onclick="openControleSobFadiga1(event)" data-workout="controle-sob-fadiga-1" style="cursor:pointer;text-align:left;margin-top:12px;"><div><div class="dayName">PERSONALIZADO #5</div><div class="workoutName">CONTROLE SOB FADIGA #1 TS</div><div class="workoutMeta">RPE 8 • 54 MIN • 1–40 ATLETAS • 5 ZONAS • 15 ROUNDS</div></div><div class="arrow">›</div></div>
-      <div class="dayCard" onclick="openCustom6()" style="cursor:pointer;text-align:left;margin-top:12px;"><div><div class="dayName">PERSONALIZADO #6</div><div class="workoutName">ZONAS COMPROMETIDAS #5 TS</div><div class="workoutMeta">RPE 8 • 54 MIN • 1–32 ATLETAS • 8 ZONAS • 16 ROUNDS</div></div><div class="arrow">›</div></div>
-      <div class="dayCard" onclick="openCustom7()" style="cursor:pointer;text-align:left;margin-top:12px;"><div><div class="dayName">PERSONALIZADO #7</div><div class="workoutName">FADIGA CONTROLADA #10 TS</div><div class="workoutMeta">RPE 8 • 51 MIN • 1–32 ATLETAS • 2 BLOCOS • CHALLENGE</div></div><div class="arrow">›</div></div><div class="arrow">›</div></div>
-      <!-- PERSONALIZADO #8 — LINK EXTERNO, SEM ALTERAR OS TREINOS EXISTENTES -->
-      <a class="dayCard" href="./personalizado-08.html" style="cursor:pointer;text-align:left;margin-top:12px;display:flex;text-decoration:none;color:inherit;">
-        <div>
-          <div class="dayName">PERSONALIZADO #8</div>
-          <div class="workoutName">INTENSITY INTERVALS — TS</div>
-          <div class="workoutMeta">RPE 8 • 51 MIN • 1–32 ATLETAS</div>
-        </div>
-        <div class="arrow">›</div>
-      </a>
-      <p style="color:#9aa4b2;margin-top:18px;line-height:1.5;">Área independente da programação oficial. Novos WODs personalizados podem ser adicionados aqui sem alterar os treinos da semana.</p>
     </div>
   </div>
 
@@ -3205,6 +3455,7 @@ function hideAllPages(){
   document.getElementById("weekPage").style.display="none";
   document.getElementById("workoutPage").style.display="none";
   document.getElementById("customPage").style.display="none";
+  document.getElementById("thematicPage").style.display="none";
   document.getElementById("foundationPage").style.display="none";
   document.getElementById("powerPage").style.display="none";
   document.getElementById("powerBPage").style.display="none";
@@ -3377,24 +3628,446 @@ function openWorkout(index){
 }
 
 
-function openCustom(){
+let customReturnTarget = "week";
+let thematicReturnTarget = "home";
+let activeCustomFilter = "all";
+let activeThematicFilter = "all";
+let currentThematicId = null;
+
+const CUSTOM_CATALOG = [
+  {
+    id: "cu1",
+    code: "PERSONALIZADO #1",
+    name: "TREINO DE FUNDAMENTOS HX8 #3 – TS",
+    meta: "RPE 8 • 52 MIN • 1–32 ATLETAS • 8 ZONAS",
+    category: "8zonas",
+    badge: "8 ZONAS",
+    badgeClass: "",
+    actionLabel: "ABRIR NO HUB",
+    onOpen: () => openCustom1()
+  },
+  {
+    id: "cu2",
+    code: "PERSONALIZADO #2",
+    name: "HYROX FOUNDATION – POWER ENDURANCE #3",
+    meta: "RPE 8 • 46:40 • 1–32 ATLETAS • 5 ZONAS A/B",
+    category: "5zonas",
+    badge: "5 ZONAS A/B",
+    badgeClass: "blue",
+    actionLabel: "ABRIR NO HUB",
+    onOpen: () => openCustom2()
+  },
+  {
+    id: "cu3",
+    code: "PERSONALIZADO #3",
+    name: "TREINO DE FUNDAMENTOS HX8 #4 – TS",
+    meta: "RPE 8 • 49 MIN • 1–32 ATLETAS • 8 ZONAS",
+    category: "8zonas",
+    badge: "8 ZONAS",
+    badgeClass: "",
+    actionLabel: "ABRIR NO HUB",
+    onOpen: () => openCustom3()
+  },
+  {
+    id: "cu4",
+    code: "PERSONALIZADO #4",
+    name: "TREINO DE FUNDAMENTOS #9 TS",
+    meta: "RPE 8 • 52 MIN • 1–32 ATLETAS • 5 ZONAS A/B",
+    category: "5zonas",
+    badge: "5 ZONAS A/B",
+    badgeClass: "blue",
+    actionLabel: "ABRIR NO HUB",
+    onOpen: () => openCustom4()
+  },
+  {
+    id: "cu5",
+    code: "PERSONALIZADO #5",
+    name: "CONTROLE SOB FADIGA #1 TS",
+    meta: "RPE 8 • 54 MIN • 1–40 ATLETAS • 5 ZONAS • 15 ROUNDS",
+    category: "fadiga",
+    badge: "FADIGA",
+    badgeClass: "orange",
+    actionLabel: "ABRIR NO HUB",
+    onOpen: (ev) => openControleSobFadiga1(ev)
+  },
+  {
+    id: "cu6",
+    code: "PERSONALIZADO #6",
+    name: "ZONAS COMPROMETIDAS #5 TS",
+    meta: "RPE 8 • 54 MIN • 1–32 ATLETAS • 8 ZONAS • 16 ROUNDS",
+    category: "8zonas",
+    badge: "8 ZONAS • 16R",
+    badgeClass: "",
+    actionLabel: "ABRIR NO HUB",
+    onOpen: () => openCustom6()
+  },
+  {
+    id: "cu7",
+    code: "PERSONALIZADO #7",
+    name: "FADIGA CONTROLADA #10 TS",
+    meta: "RPE 8 • 51 MIN • 1–32 ATLETAS • 2 BLOCOS • CHALLENGE",
+    category: "fadiga",
+    badge: "2 BLOCOS",
+    badgeClass: "orange",
+    actionLabel: "ABRIR NO HUB",
+    onOpen: () => openCustom7()
+  },
+  {
+    id: "cu8",
+    code: "PERSONALIZADO #8",
+    name: "INTENSITY INTERVALS — TS",
+    meta: "RPE 8 • 51 MIN • 1–32 ATLETAS • ARQUIVO ./personalizado-08.html",
+    category: "externo",
+    badge: "ARQUIVO EXTERNO",
+    badgeClass: "green",
+    actionLabel: "ABRIR ARQUIVO",
+    href: "./personalizado-08.html"
+  }
+];
+
+const THEMATIC_CATALOG = [
+  {
+    id: "halloween",
+    themeKey: "halloween",
+    badge: "🎃 HALLOWEEN",
+    badgeClass: "orange",
+    title: "AULA TEMÁTICA • HALLOWEEN HYROX",
+    meta: "Edição especial de Halloween • Studio 5 • Rodízio de estações e desafio temático",
+    candidateFiles: [
+      "./halloween.html",
+      "./aula-halloween.html",
+      "./aulao-halloween.html",
+      "./halloween/index.html"
+    ],
+    blocks: [
+      { label: "AQUECIMENTO", title: "Mobilidade + Preparação Metabólica (00:40 / 00:15)", detail: "Walkout Pushup, Cossack Squats, Seal Jacks e Hollow Rock." },
+      { label: "BLOCO PRINCIPAL", title: "Estações HYROX Temáticas • Ritmo Forte (RPE 8)", detail: "Run, SkiErg, RowErg, Sled Push/Pull, Wallballs e carregamentos com troca controlada." },
+      { label: "DESAFIO FINAL", title: "Team / Duplas Halloween Finisher", detail: "Trabalho alternado com contagem progressiva até o sinal sonoro final." }
+    ]
+  },
+  {
+    id: "outubro-rosa",
+    themeKey: "outubro-rosa",
+    badge: "🎀 OUTUBRO ROSA",
+    badgeClass: "pink",
+    title: "AULA TEMÁTICA • OUTUBRO ROSA",
+    meta: "Edição especial Outubro Rosa • Studio 5 • Força, resistência e integração da turma",
+    candidateFiles: [
+      "./outubro-rosa.html",
+      "./outubro-rosa/index.html",
+      "./aula-outubro-rosa.html",
+      "./aulao-outubro-rosa.html"
+    ],
+    blocks: [
+      { label: "AQUECIMENTO", title: "Ativação Articular + Core & Postura", detail: "Mobilidade torácica, ponte de glúteo com alcance e deslocamentos leves." },
+      { label: "BLOCO PRINCIPAL", title: "Circuito HYROX em Equipes / Estações", detail: "Alternância entre ergômetros, empurrar/puxar e exercícios de estabilidade e potência." },
+      { label: "DESAFIO FINAL", title: "Finisher Coletivo Outubro Rosa", detail: "Meta acumulada pela equipe respeitando intensidade e técnica." }
+    ]
+  },
+  {
+    id: "novembro-azul",
+    themeKey: "novembro-azul",
+    badge: "💙 NOVEMBRO AZUL",
+    badgeClass: "blue",
+    title: "AULA TEMÁTICA • NOVEMBRO AZUL",
+    meta: "Edição especial Novembro Azul • Studio 5 • Potência, cardio e trabalho em equipe",
+    candidateFiles: [
+      "./novembro-azul.html",
+      "./novembro-azul/index.html",
+      "./aula-novembro-azul.html",
+      "./aulao-novembro-azul.html"
+    ],
+    blocks: [
+      { label: "AQUECIMENTO", title: "Aquecimento Dinâmico + Ritmo Cardiorrespiratório", detail: "Elevação gradual de frequência com mobilidade de quadril e tornozelo." },
+      { label: "BLOCO PRINCIPAL", title: "Zonas HYROX • Força & Condicionamento", detail: "Combinações de corrida/ergômetros com cargas escalonadas (Verde / Amarelo / Vermelho)." },
+      { label: "DESAFIO FINAL", title: "Desafio Final em Duplas / Grupos", detail: "Trocas rápidas sob fadiga moderada a alta com foco em consistência." }
+    ]
+  },
+  {
+    id: "natal",
+    themeKey: "natal",
+    badge: "🎄 NATAL",
+    badgeClass: "green",
+    title: "AULA TEMÁTICA • ESPECIAL DE NATAL",
+    meta: "Edição especial de Natal • Studio 5 • Celebração, rodízio festivo e desafio de fim de ano",
+    candidateFiles: [
+      "./natal.html",
+      "./aula-natal.html",
+      "./aulao-natal.html",
+      "./natal/index.html"
+    ],
+    blocks: [
+      { label: "AQUECIMENTO", title: "Aquecimento Temático de Natal", detail: "Sequência dinâmica para soltar o corpo e preparar articulações." },
+      { label: "BLOCO PRINCIPAL", title: "12 Estações / Blocos Especiais de Natal", detail: "Rodízio em estações híbridas com níveis adaptáveis para todos os alunos." },
+      { label: "DESAFIO FINAL", title: "Confraternização & Finisher de Natal", detail: "Bloco final festivo para fechar o treino com alta energia." }
+    ]
+  },
+  {
+    id: "ano-novo",
+    themeKey: "ano-novo",
+    badge: "🎆 ANO NOVO",
+    badgeClass: "",
+    title: "AULA TEMÁTICA • VIRADA / ANO NOVO",
+    meta: "Edição especial de Ano Novo • Studio 5 • Contagem regressiva, superação e novos objetivos",
+    candidateFiles: [
+      "./ano-novo.html",
+      "./anonovo.html",
+      "./aula-ano-novo.html",
+      "./aulao-ano-novo.html",
+      "./ano-novo/index.html"
+    ],
+    blocks: [
+      { label: "AQUECIMENTO", title: "Aquecimento de Virada", detail: "Ativação muscular completa e preparação cardiovascular." },
+      { label: "BLOCO PRINCIPAL", title: "Circuito de Novos Ciclos • HYROX Studio 5", detail: "Estações de resistência, força funcional e potência com rodízio claro." },
+      { label: "DESAFIO FINAL", title: "Contagem Regressiva Finisher", detail: "Último esforço coletivo celebrando a entrada do novo ciclo." }
+    ]
+  }
+];
+
+function openCustom(fromTarget){
+  if (fromTarget) customReturnTarget = fromTarget;
+  else if (document.getElementById("weekPage").style.display === "block") customReturnTarget = "week";
+  else customReturnTarget = "home";
 
   hideAllPages();
-
-  document.getElementById("customPage").style.display="block";
-
-  document.getElementById("customWeek").textContent=
-    "SEMANA "+currentWeek;
-
+  document.getElementById("customPage").style.display = "block";
+  document.getElementById("customWeek").textContent =
+    customReturnTarget === "week" ? ("SEMANA " + currentWeek + " • ÁREA DOS COACHES") : "HUB PRINCIPAL • ÁREA DOS COACHES";
+  renderCustomCatalog();
 }
 
+function backFromCustom(){
+  if (customReturnTarget === "thematic") {
+    openThematic();
+  } else if (customReturnTarget === "home") {
+    goHome();
+  } else {
+    backToWeek();
+  }
+}
 
 function backToWeek(){
-
   hideAllPages();
+  document.getElementById("weekPage").style.display = "block";
+}
 
-  document.getElementById("weekPage").style.display="block";
+function setCustomFilter(filter, btn){
+  activeCustomFilter = filter;
+  document.querySelectorAll("#customFilterPills .filterPill").forEach(el => el.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderCustomCatalog();
+}
 
+function renderCustomCatalog(){
+  const grid = document.getElementById("customCatalogGrid");
+  if (!grid) return;
+  const query = (document.getElementById("customSearch")?.value || "").trim().toLowerCase();
+
+  const filtered = CUSTOM_CATALOG.filter(item => {
+    const matchCat = activeCustomFilter === "all" || item.category === activeCustomFilter;
+    const matchQuery = !query ||
+      item.code.toLowerCase().includes(query) ||
+      item.name.toLowerCase().includes(query) ||
+      item.meta.toLowerCase().includes(query);
+    return matchCat && matchQuery;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="catalogCard"><div class="catalogMeta">Nenhum treino personalizado encontrado para esse filtro.</div></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((item, idx) => `
+    <div class="catalogCard">
+      <div>
+        <div class="catalogTagRow">
+          <span style="font-size:11px;font-weight:900;letter-spacing:.08em;color:#FFD700;">${item.code}</span>
+          <span class="catalogBadge ${item.badgeClass}">${item.badge}</span>
+        </div>
+        <div class="catalogTitle">${item.name}</div>
+        <div class="catalogMeta">${item.meta}</div>
+      </div>
+      <div class="catalogActions">
+        ${item.href
+          ? `<a class="miniBtn primary" href="${item.href}">${item.actionLabel} →</a>`
+          : `<button class="miniBtn primary" data-custom-idx="${idx}">${item.actionLabel} →</button>`
+        }
+      </div>
+    </div>
+  `).join("");
+
+  grid.querySelectorAll("button[data-custom-idx]").forEach(btn => {
+    const item = filtered[Number(btn.getAttribute("data-custom-idx"))];
+    if (item && typeof item.onOpen === "function") {
+      btn.addEventListener("click", (ev) => item.onOpen(ev));
+    }
+  });
+}
+
+function openThematic(fromTarget){
+  if (fromTarget) thematicReturnTarget = fromTarget;
+  else if (document.getElementById("customPage").style.display === "block") thematicReturnTarget = "custom";
+  else if (document.getElementById("weekPage").style.display === "block") thematicReturnTarget = "week";
+  else thematicReturnTarget = "home";
+
+  stopAllTimers();
+  hideAllPages();
+  document.getElementById("thematicPage").style.display = "block";
+  renderThematicCatalog();
+}
+
+function backFromThematic(){
+  stopAllTimers();
+  if (thematicReturnTarget === "custom") {
+    openCustom();
+  } else if (thematicReturnTarget === "week") {
+    backToWeek();
+  } else {
+    goHome();
+  }
+}
+
+function setThematicFilter(filter, btn){
+  activeThematicFilter = filter;
+  document.querySelectorAll("#thematicFilterPills .filterPill").forEach(el => el.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderThematicCatalog();
+}
+
+function renderThematicCatalog(){
+  const grid = document.getElementById("thematicCatalogGrid");
+  if (!grid) return;
+  const query = (document.getElementById("thematicSearch")?.value || "").trim().toLowerCase();
+
+  const filtered = THEMATIC_CATALOG.filter(item => {
+    const matchFilter = activeThematicFilter === "all" || item.themeKey === activeThematicFilter;
+    const matchQuery = !query ||
+      item.title.toLowerCase().includes(query) ||
+      item.meta.toLowerCase().includes(query) ||
+      item.badge.toLowerCase().includes(query);
+    return matchFilter && matchQuery;
+  });
+
+  grid.innerHTML = filtered.map(item => `
+    <div class="catalogCard">
+      <div>
+        <div class="catalogTagRow">
+          <span class="catalogBadge ${item.badgeClass}">${item.badge}</span>
+          <span style="font-size:11px;color:#9aa4b2;font-weight:800;">STUDIO 5</span>
+        </div>
+        <div class="catalogTitle">${item.title}</div>
+        <div class="catalogMeta">${item.meta}</div>
+      </div>
+      <div class="catalogActions">
+        <button class="miniBtn primary" onclick="launchThematic('${item.id}')">▶ ABRIR AULA</button>
+        <button class="miniBtn" onclick="previewThematicOutline('${item.id}')">ESTRUTURA</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function closeThematicPlayer(){
+  const stage = document.getElementById("thematicStage");
+  const body = document.getElementById("thematicStageBody");
+  if (body) body.innerHTML = "";
+  if (stage) stage.style.display = "none";
+  currentThematicId = null;
+}
+
+function renderThematicFallback(item, triedUrls, reasonText){
+  const body = document.getElementById("thematicStageBody");
+  if (!body) return;
+  const blocksHtml = item.blocks.map(b => `
+    <div style="background:#161c28;border:1px solid #293346;border-radius:12px;padding:14px;">
+      <div style="font-size:11px;font-weight:1000;letter-spacing:.08em;color:#FFD700;">${b.label}</div>
+      <div style="font-size:15px;font-weight:900;color:#fff;margin-top:4px;">${b.title}</div>
+      <div style="font-size:13px;color:#b6c0ce;margin-top:4px;">${b.detail}</div>
+    </div>
+  `).join("");
+
+  body.innerHTML = `
+    <div class="thematicFallback" style="height:100%;overflow:auto;">
+      <div style="background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.3);border-radius:12px;padding:14px;margin-bottom:16px;">
+        <strong style="color:#FFD700;">Aviso de carregamento (${item.badge}):</strong> ${reasonText}
+        <div style="font-size:12px;color:#9aa4b2;margin-top:6px;">
+          Caminhos verificados na mesma pasta do <code>index.html</code>: <code>${triedUrls.join("</code>, <code>")}</code>.
+        </div>
+      </div>
+      <div style="font-size:12px;font-weight:1000;letter-spacing:.1em;color:#FFD700;margin-bottom:10px;">ROTEIRO BASE DA AULA TEMÁTICA (PRONTO PARA USO EM TELA)</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
+        ${blocksHtml}
+      </div>
+    </div>
+  `;
+}
+
+function previewThematicOutline(id){
+  const item = THEMATIC_CATALOG.find(t => t.id === id);
+  if (!item) return;
+  currentThematicId = id;
+  const stage = document.getElementById("thematicStage");
+  const titleEl = document.getElementById("thematicStageTitle");
+  const extLink = document.getElementById("thematicExternalLink");
+  if (titleEl) titleEl.textContent = item.title + " • ROTEIRO";
+  if (extLink) extLink.href = item.candidateFiles[0];
+  if (stage) stage.style.display = "block";
+  renderThematicFallback(item, item.candidateFiles, "Visualizando o roteiro estruturado da aula diretamente no Hub.");
+  stage?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+async function launchThematic(id){
+  const item = THEMATIC_CATALOG.find(t => t.id === id);
+  if (!item) return;
+  currentThematicId = id;
+  const stage = document.getElementById("thematicStage");
+  const titleEl = document.getElementById("thematicStageTitle");
+  const body = document.getElementById("thematicStageBody");
+  const extLink = document.getElementById("thematicExternalLink");
+
+  if (titleEl) titleEl.textContent = item.title;
+  if (stage) stage.style.display = "block";
+  if (body) {
+    body.innerHTML = `<div class="thematicFallback">Carregando aula temática <strong>${item.badge}</strong>...</div>`;
+  }
+
+  // If opened from file:// protocol, fetch() to local HTML files often fails due to browser CORS/file restrictions
+  if (window.location.protocol === "file:") {
+    if (extLink) extLink.href = item.candidateFiles[0];
+    renderThematicFallback(
+      item,
+      item.candidateFiles,
+      "Você abriu o index via <code>file://</code>. Para carregar arquivos HTML externos automaticamente sem bloqueio do navegador, rode em um servidor local (ex.: Live Server / python -m http.server) ou coloque o código da aula diretamente no catálogo."
+    );
+    return;
+  }
+
+  let foundUrl = null;
+  for (const url of item.candidateFiles) {
+    try {
+      const resp = await fetch(url, { cache: "no-store" });
+      if (resp.ok) {
+        foundUrl = url;
+        break;
+      }
+    } catch (_) {
+      // Try next candidate path
+    }
+  }
+
+  if (foundUrl) {
+    if (extLink) extLink.href = foundUrl;
+    if (body) {
+      body.innerHTML = `<iframe class="thematicFrame" src="${foundUrl}" title="${item.title}" allowfullscreen></iframe>`;
+    }
+  } else {
+    if (extLink) extLink.href = item.candidateFiles[0];
+    renderThematicFallback(
+      item,
+      item.candidateFiles,
+      "Nenhum arquivo HTML correspondente foi encontrado ainda nesse diretório. Salve o HTML da aula com um dos nomes listados abaixo ou use o roteiro base exibido."
+    );
+  }
+  stage?.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 
