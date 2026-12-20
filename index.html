@@ -3734,10 +3734,14 @@ const THEMATIC_CATALOG = [
     title: "AULA TEMÁTICA • HALLOWEEN HYROX",
     meta: "Edição especial de Halloween • Studio 5 • Rodízio de estações e desafio temático",
     candidateFiles: [
+      "./HYROX_TERROR_STUDIO5_29-10-2026.html",
       "./halloween.html",
       "./aula-halloween.html",
       "./aulao-halloween.html",
       "./halloween/index.html"
+    ],
+    options: [
+      { label: "HYROX Terror Studio 5 (29-10-2026)", url: "./HYROX_TERROR_STUDIO5_29-10-2026.html" }
     ],
     blocks: [
       { label: "AQUECIMENTO", title: "Mobilidade + Preparação Metabólica (00:40 / 00:15)", detail: "Walkout Pushup, Cossack Squats, Seal Jacks e Hollow Rock." },
@@ -3753,10 +3757,13 @@ const THEMATIC_CATALOG = [
     title: "AULA TEMÁTICA • OUTUBRO ROSA",
     meta: "Edição especial Outubro Rosa • Studio 5 • Força, resistência e integração da turma",
     candidateFiles: [
-      "./outubro-rosa.html",
       "./outubro-rosa/index.html",
+      "./outubro-rosa.html",
       "./aula-outubro-rosa.html",
       "./aulao-outubro-rosa.html"
+    ],
+    options: [
+      { label: "Outubro Rosa (Hub)", url: "./outubro-rosa/index.html" }
     ],
     blocks: [
       { label: "AQUECIMENTO", title: "Ativação Articular + Core & Postura", detail: "Mobilidade torácica, ponte de glúteo com alcance e deslocamentos leves." },
@@ -3777,6 +3784,9 @@ const THEMATIC_CATALOG = [
       "./aula-novembro-azul.html",
       "./aulao-novembro-azul.html"
     ],
+    options: [
+      { label: "Novembro Azul", url: "./novembro-azul.html" }
+    ],
     blocks: [
       { label: "AQUECIMENTO", title: "Aquecimento Dinâmico + Ritmo Cardiorrespiratório", detail: "Elevação gradual de frequência com mobilidade de quadril e tornozelo." },
       { label: "BLOCO PRINCIPAL", title: "Zonas HYROX • Força & Condicionamento", detail: "Combinações de corrida/ergômetros com cargas escalonadas (Verde / Amarelo / Vermelho)." },
@@ -3789,12 +3799,20 @@ const THEMATIC_CATALOG = [
     badge: "🎄 NATAL",
     badgeClass: "green",
     title: "AULA TEMÁTICA • ESPECIAL DE NATAL",
-    meta: "Edição especial de Natal • Studio 5 • Celebração, rodízio festivo e desafio de fim de ano",
+    meta: "3 versões disponíveis • Escolha qual treino de Natal abrir no visualizador ou em nova aba",
     candidateFiles: [
+      "./aula-natal-2026.html",
+      "./aulao-natal2026.html",
+      "./aulao-natal2026(1).html",
       "./natal.html",
       "./aula-natal.html",
       "./aulao-natal.html",
       "./natal/index.html"
+    ],
+    options: [
+      { label: "Treino 1 • aula-natal-2026.html", url: "./aula-natal-2026.html" },
+      { label: "Treino 2 • aulao-natal2026.html", url: "./aulao-natal2026.html" },
+      { label: "Treino 3 • aulao-natal2026(1).html", url: "./aulao-natal2026(1).html" }
     ],
     blocks: [
       { label: "AQUECIMENTO", title: "Aquecimento Temático de Natal", detail: "Sequência dinâmica para soltar o corpo e preparar articulações." },
@@ -3810,11 +3828,15 @@ const THEMATIC_CATALOG = [
     title: "AULA TEMÁTICA • VIRADA / ANO NOVO",
     meta: "Edição especial de Ano Novo • Studio 5 • Contagem regressiva, superação e novos objetivos",
     candidateFiles: [
+      "./aulao-anonovo.html",
       "./ano-novo.html",
       "./anonovo.html",
       "./aula-ano-novo.html",
       "./aulao-ano-novo.html",
       "./ano-novo/index.html"
+    ],
+    options: [
+      { label: "Aulão Ano Novo • aulao-anonovo.html", url: "./aulao-anonovo.html" }
     ],
     blocks: [
       { label: "AQUECIMENTO", title: "Aquecimento de Virada", detail: "Ativação muscular completa e preparação cardiovascular." },
@@ -3823,6 +3845,216 @@ const THEMATIC_CATALOG = [
     ]
   }
 ];
+
+function renderThematicPicker(item, selectedUrl){
+  const body = document.getElementById("thematicStageBody");
+  if (!body) return;
+  const opts = item.options || item.candidateFiles.map((u, idx) => ({ label: "Opção " + (idx + 1) + " • " + u.replace("./", ""), url: u }));
+  const current = selectedUrl || opts[0]?.url || "";
+
+  const buttonsHtml = opts.map(o => {
+    const isSel = o.url === current;
+    return `<button type="button" class="miniBtn ${isSel ? "primary" : ""}" onclick="launchThematic('${item.id}', '${o.url.replace(/'/g, "\'")}')">${o.label}</button>`;
+  }).join("");
+
+  body.innerHTML = `
+    <div class="thematicFallback" style="height:100%;overflow:auto;">
+      <div style="background:#161c28;border:1px solid #293346;border-radius:12px;padding:16px;margin-bottom:16px;">
+        <div style="font-size:12px;font-weight:1000;letter-spacing:.08em;color:#FFD700;margin-bottom:8px;">
+          ESCOLHA QUAL TREINO ABRIR (${item.badge})
+        </div>
+        <div style="font-size:13px;color:#b6c0ce;margin-bottom:12px;">
+          Selecione uma das versões abaixo para carregar no visualizador ou abrir em nova aba:
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${buttonsHtml}
+        </div>
+      </div>
+      <div style="font-size:12px;font-weight:1000;letter-spacing:.1em;color:#FFD700;margin-bottom:10px;">ROTEIRO BASE</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
+        ${item.blocks.map(b => `
+          <div style="background:#161c28;border:1px solid #293346;border-radius:12px;padding:14px;">
+            <div style="font-size:11px;font-weight:1000;letter-spacing:.08em;color:#FFD700;">${b.label}</div>
+            <div style="font-size:15px;font-weight:900;color:#fff;margin-top:4px;">${b.title}</div>
+            <div style="font-size:13px;color:#b6c0ce;margin-top:4px;">${b.detail}</div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function renderThematicCatalog(){
+  const grid = document.getElementById("thematicCatalogGrid");
+  if (!grid) return;
+  const query = (document.getElementById("thematicSearch")?.value || "").trim().toLowerCase();
+
+  const filtered = THEMATIC_CATALOG.filter(item => {
+    const matchFilter = activeThematicFilter === "all" || item.themeKey === activeThematicFilter;
+    const matchQuery = !query ||
+      item.title.toLowerCase().includes(query) ||
+      item.meta.toLowerCase().includes(query) ||
+      item.badge.toLowerCase().includes(query);
+    return matchFilter && matchQuery;
+  });
+
+  grid.innerHTML = filtered.map(item => {
+    const hasMultiple = (item.options && item.options.length > 1);
+    const primaryBtnLabel = hasMultiple ? "▶ ESCOLHER TREINO (3)" : "▶ ABRIR AULA";
+    const actionCall = hasMultiple ? `openThematicChoice('${item.id}')` : `launchThematic('${item.id}')`;
+    return `
+      <div class="catalogCard">
+        <div>
+          <div class="catalogTagRow">
+            <span class="catalogBadge ${item.badgeClass}">${item.badge}</span>
+            <span style="font-size:11px;color:#9aa4b2;font-weight:800;">STUDIO 5</span>
+          </div>
+          <div class="catalogTitle">${item.title}</div>
+          <div class="catalogMeta">${item.meta}</div>
+        </div>
+        <div class="catalogActions">
+          <button class="miniBtn primary" onclick="${actionCall}">${primaryBtnLabel}</button>
+          <button class="miniBtn" onclick="previewThematicOutline('${item.id}')">ESTRUTURA</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function openThematicChoice(id){
+  const item = THEMATIC_CATALOG.find(t => t.id === id);
+  if (!item) return;
+  currentThematicId = id;
+  const stage = document.getElementById("thematicStage");
+  const titleEl = document.getElementById("thematicStageTitle");
+  const extLink = document.getElementById("thematicExternalLink");
+  const defaultUrl = item.options?.[0]?.url || item.candidateFiles[0];
+  if (titleEl) titleEl.textContent = item.title + " • ESCOLHER VERSÃO";
+  if (extLink) extLink.href = defaultUrl;
+  if (stage) stage.style.display = "block";
+  renderThematicPicker(item, defaultUrl);
+  stage?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function closeThematicPlayer(){
+  const stage = document.getElementById("thematicStage");
+  const body = document.getElementById("thematicStageBody");
+  if (body) body.innerHTML = "";
+  if (stage) stage.style.display = "none";
+  currentThematicId = null;
+}
+
+function renderThematicFallback(item, triedUrls, reasonText){
+  const body = document.getElementById("thematicStageBody");
+  if (!body) return;
+  const blocksHtml = item.blocks.map(b => `
+    <div style="background:#161c28;border:1px solid #293346;border-radius:12px;padding:14px;">
+      <div style="font-size:11px;font-weight:1000;letter-spacing:.08em;color:#FFD700;">${b.label}</div>
+      <div style="font-size:15px;font-weight:900;color:#fff;margin-top:4px;">${b.title}</div>
+      <div style="font-size:13px;color:#b6c0ce;margin-top:4px;">${b.detail}</div>
+    </div>
+  `).join("");
+
+  const opts = item.options || item.candidateFiles.map((u, idx) => ({ label: "Opção " + (idx + 1) + " • " + u.replace("./", ""), url: u }));
+  const pickerHtml = opts.length > 1 ? `
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+      ${opts.map(o => `<button type="button" class="miniBtn" onclick="launchThematic('${item.id}', '${o.url.replace(/'/g, "\'")}')">${o.label}</button>`).join("")}
+    </div>
+  ` : "";
+
+  body.innerHTML = `
+    <div class="thematicFallback" style="height:100%;overflow:auto;">
+      <div style="background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.3);border-radius:12px;padding:14px;margin-bottom:16px;">
+        <strong style="color:#FFD700;">Aviso de carregamento (${item.badge}):</strong> ${reasonText}
+        <div style="font-size:12px;color:#9aa4b2;margin-top:6px;">
+          Caminhos verificados na mesma pasta do <code>index.html</code>: <code>${triedUrls.join("</code>, <code>")}</code>.
+        </div>
+        ${pickerHtml}
+      </div>
+      <div style="font-size:12px;font-weight:1000;letter-spacing:.1em;color:#FFD700;margin-bottom:10px;">ROTEIRO BASE DA AULA TEMÁTICA (PRONTO PARA USO EM TELA)</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
+        ${blocksHtml}
+      </div>
+    </div>
+  `;
+}
+
+function previewThematicOutline(id){
+  const item = THEMATIC_CATALOG.find(t => t.id === id);
+  if (!item) return;
+  currentThematicId = id;
+  const stage = document.getElementById("thematicStage");
+  const titleEl = document.getElementById("thematicStageTitle");
+  const extLink = document.getElementById("thematicExternalLink");
+  if (titleEl) titleEl.textContent = item.title + " • ROTEIRO";
+  if (extLink) extLink.href = item.options?.[0]?.url || item.candidateFiles[0];
+  if (stage) stage.style.display = "block";
+  renderThematicFallback(item, item.candidateFiles, "Visualizando o roteiro estruturado da aula diretamente no Hub.");
+  stage?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+async function launchThematic(id, specificUrl){
+  const item = THEMATIC_CATALOG.find(t => t.id === id);
+  if (!item) return;
+  currentThematicId = id;
+  const stage = document.getElementById("thematicStage");
+  const titleEl = document.getElementById("thematicStageTitle");
+  const body = document.getElementById("thematicStageBody");
+  const extLink = document.getElementById("thematicExternalLink");
+
+  const urlsToTry = specificUrl ? [specificUrl] : item.candidateFiles;
+  const primaryHref = specificUrl || item.options?.[0]?.url || item.candidateFiles[0];
+
+  if (titleEl) titleEl.textContent = item.title + (specificUrl ? " • " + specificUrl.replace("./", "") : "");
+  if (extLink) extLink.href = primaryHref;
+  if (stage) stage.style.display = "block";
+  if (body) {
+    body.innerHTML = `<div class="thematicFallback">Carregando aula temática <strong>${item.badge}</strong>...</div>`;
+  }
+
+  // If opened from file:// protocol, fetch() to local HTML files often fails due to browser CORS/file restrictions
+  if (window.location.protocol === "file:") {
+    renderThematicFallback(
+      item,
+      urlsToTry,
+      "Você abriu o index via <code>file://</code>. Para carregar arquivos HTML externos automaticamente sem bloqueio do navegador, rode em um servidor local (ex.: Live Server / python -m http.server) ou use o botão ↗ ABRIR EM NOVA ABA."
+    );
+    return;
+  }
+
+  let foundUrl = null;
+  for (const url of urlsToTry) {
+    try {
+      const resp = await fetch(url, { cache: "no-store" });
+      if (resp.ok) {
+        foundUrl = url;
+        break;
+      }
+    } catch (_) {
+      // Try next candidate path
+    }
+  }
+
+  if (foundUrl) {
+    if (extLink) extLink.href = foundUrl;
+    const switchBar = (item.options && item.options.length > 1) ? `
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 12px;background:#141923;border-bottom:1px solid #262e3d;">
+        <span style="font-size:11px;font-weight:900;color:#9aa4b2;margin-right:4px;">TREINOS DE NATAL:</span>
+        ${item.options.map(o => `<button type="button" class="miniBtn ${o.url === foundUrl ? "primary" : ""}" onclick="launchThematic('${item.id}', '${o.url.replace(/'/g, "\'")}')">${o.label}</button>`).join("")}
+      </div>
+    ` : "";
+    if (body) {
+      body.innerHTML = `${switchBar}<iframe class="thematicFrame" style="${switchBar ? "height:calc(100% - 43px);" : ""}" src="${foundUrl}" title="${item.title}" allowfullscreen></iframe>`;
+    }
+  } else {
+    renderThematicFallback(
+      item,
+      urlsToTry,
+      "Nenhum arquivo HTML correspondente foi encontrado ainda nesse diretório. Salve o HTML da aula com um dos nomes listados abaixo ou use o roteiro base exibido."
+    );
+  }
+  stage?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
 
 function openCustom(fromTarget){
   if (fromTarget) customReturnTarget = fromTarget;
