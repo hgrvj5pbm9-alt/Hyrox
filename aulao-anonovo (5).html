@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HYROX Studio 5 | Aula de Ano Novo</title>
+<style>
+:root{--bg:#06080f;--card:#0e1424;--line:#22304d;--gold:#facc15;--champagne:#fef08a;--silver:#cbd5e1;--midnight:#172554;--green:#27dd71;--red:#ff505c;--muted:#9fb0c9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f8fafc;font-family:Arial,Helvetica,sans-serif;font-weight:600;min-height:100dvh;display:flex;flex-direction:column}button,select{font:inherit}header{display:flex;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:8px 16px;min-height:74px;background:#090d18;flex-shrink:0}.logo{background:#fff;border-radius:12px;width:190px;height:60px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;border:2px solid var(--gold)}.logo img{width:100%;height:100%;object-fit:contain;padding:5px}.logo .fallback{display:none;color:#0e1424;text-align:center;font-size:19px;font-weight:900;font-style:italic}.brand{border-left:1px solid #2c3f66;padding-left:20px}.brand strong{color:var(--gold);font-size:21px;letter-spacing:2px}.brand small{display:block;letter-spacing:1.6px;margin-top:4px;color:var(--muted)}.headbuttons{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}.btn{background:#121b30;border:1px solid #2a3d63;border-radius:10px;color:#f8fafc;padding:10px 13px;cursor:pointer;font-size:12px;font-weight:900;white-space:nowrap}.btn:hover{border-color:var(--gold);background:#192642}.btn.go{background:#0d4926;border-color:#206b3d;color:#39f087}.btn.pause{color:var(--gold);border-color:#7c5b11}.btn.reset{color:#ff6872}.btn:disabled{opacity:.35;cursor:not-allowed}main{padding:10px 16px 76px;max-width:1700px;width:100%;margin:0 auto;flex:1;display:flex;flex-direction:column}.kicker{color:var(--gold);font-size:12px;letter-spacing:2px;font-weight:900}.titleline{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}h1{font-size:clamp(25px,3vw,38px);margin:8px 0 12px;font-weight:1000;letter-spacing:.4px}.blue{color:var(--gold)}.badges{display:flex;gap:7px;flex-wrap:wrap}.badge{border:1px solid #2b3f66;background:#0d1526;border-radius:30px;padding:8px 10px;font-size:11px;color:var(--silver)}.badge:first-child{border-color:var(--gold);color:var(--gold);background:#1f1a09}.badge:nth-child(2){border-color:#94a3b8;color:#f1f5f9;background:#152036}.sectiontag{color:var(--gold);letter-spacing:1.4px;font-size:13px;font-weight:900}.sectiontitle{font-size:clamp(23px,2.7vw,34px);font-weight:1000;margin:4px 0 14px}.grid{display:grid;gap:12px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.card{background:linear-gradient(155deg,#131d33,#0a0f1c);border:1px solid #253657;border-radius:13px;padding:20px;min-width:0;box-shadow:0 6px 22px #0008}.info{border-top:4px solid var(--gold);min-height:175px}.grid.three .card.info:nth-child(even){border-top-color:#cbd5e1}.card .eyebrow{color:var(--gold);letter-spacing:1.3px;font-size:13px;font-weight:900}.card .big{font-size:30px;font-weight:1000;margin:9px 0;color:#fff}.card p{font-size:14px;line-height:1.55;color:#cbd5e1;margin:0}.hero{text-align:center;flex:1;min-height:calc(100dvh - 74px - 66px - 32px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;border-top:4px solid var(--gold);border-bottom:4px solid #cbd5e1}.hero .icon{font-size:clamp(42px,6vw,88px);line-height:1}.hero .sub{color:var(--muted);letter-spacing:1.5px;margin:0}.hero .note{color:var(--champagne);margin:0;font-size:15px}.metric{background:#10192c;border:1px solid #283b5e;padding:14px 12px;border-radius:12px}.metric:nth-child(odd){border-bottom:3px solid var(--gold)}.metric:nth-child(even){border-bottom:3px solid #cbd5e1}.metric b{font-size:clamp(22px,2.2vw,32px);display:block;color:var(--gold)}.team{min-height:145px;border-left:5px solid var(--gold)}.grid.four .card.team:nth-child(even){border-left-color:#cbd5e1}.team h3{color:var(--gold);font-size:29px;margin:5px 0 10px}.team p{font-size:16px;color:#f8fafc}.status{color:var(--green);font-size:17px;margin:12px 0}.controls{position:fixed;bottom:0;left:0;right:0;background:#090d18;border-top:1px solid var(--line);display:flex;justify-content:center;align-items:center;gap:7px;padding:10px 8px;z-index:5;flex-wrap:wrap}.pagecount{font-size:12px;color:var(--gold);min-width:48px;text-align:center;font-weight:800}.view{display:none}.view.active{display:block}.workoutcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.coolcards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.exercise{border:1px solid #253657;background:#0f1729;border-radius:13px;padding:14px;text-align:center;min-height:138px;display:flex;flex-direction:column;justify-content:center;gap:7px}.exercise .num{color:var(--gold);font-size:12px;font-weight:900}.exercise .name{font-size:18px;font-weight:1000}.exercise .desc{color:var(--muted);font-size:12px}.exercise.amrap-active{border:2px solid var(--gold);background:#1b2845}.exercise.current{border:2px solid var(--gold);background:#1b2845}.exercise.done{opacity:.6}.timerbox{margin-top:12px;border:1px solid #253657;border-radius:14px;padding:14px;text-align:center;background:#05070d}.timerbox .phase{color:var(--green);font-size:15px;text-align:left}.timerbox.rest .phase,.timerbox.rest .digits{color:var(--red)}.digits{font-size:clamp(62px,10vw,110px);color:var(--green);line-height:1.1;font-weight:1000;font-variant-numeric:tabular-nums}.bar{height:7px;border-radius:8px;background:#131d33;overflow:hidden;margin-top:5px}.barfill{height:100%;width:100%;background:var(--green);transition:width .15s linear}.timerbox.rest .barfill{background:var(--red)}.sub{color:#cbd5e1;font-size:13px;margin-top:8px}.zonegrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.zonecard{background:#0f1729;border:1px solid #253657;border-radius:12px;padding:11px 12px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px}.zonecard.selected{border:2px solid var(--gold);background:#1b2845}.zonecard.pacer{border-top:4px solid var(--gold)}.zonecard .zonenum{color:var(--gold);font-size:15px;font-weight:1000;letter-spacing:.4px}.zonecard .ex{font-size:15px;line-height:1.28;background:#090e1a;border:1px solid #1e2d4a;border-radius:8px;padding:8px 10px;color:#fff;font-weight:900}.zonecard .tagpacer{font-size:10px;color:var(--champagne);letter-spacing:.6px;text-transform:uppercase}.roundinfo{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:7px 0 12px;flex-wrap:wrap}.roundinfo .sectiontitle{margin:0}.roundcontrols{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.selectrow{display:flex;align-items:center;gap:10px;justify-content:flex-end}.selectrow select{background:#10192c;color:#f8fafc;border:1px solid #324975;border-radius:10px;padding:12px;font-size:18px}.scoregrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.score{border:1px solid #253657;background:#0f1729;border-radius:12px;padding:18px;text-align:center}.score:nth-child(odd){border-top:4px solid var(--gold)}.score:nth-child(even){border-top:4px solid #cbd5e1}.score h3{color:var(--gold);margin:0}.score strong{font-size:44px;display:block;margin:10px;color:#fff}.score button{font-size:22px;margin:0 4px;min-width:44px}.winner{color:var(--gold);text-align:center;font-size:20px;margin:14px}.hint{font-size:14px;color:#cbd5e1;line-height:1.65;margin:0}.spacer{height:12px}.challengeheadline{font-size:clamp(28px,4vw,54px);text-align:center;margin:14px 0 8px;color:#fff}.challengedesc{font-size:clamp(15px,1.4vw,19px);color:var(--gold);text-align:center;font-weight:900;letter-spacing:.6px}@media(max-width:1050px){.grid.four,.workoutcards,.scoregrid{grid-template-columns:repeat(2,minmax(0,1fr))}.zonegrid{grid-template-columns:repeat(3,minmax(0,1fr))}.coolcards{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){header{flex-wrap:wrap}.logo{width:120px;height:45px}.brand{padding-left:9px}.brand strong{font-size:14px}.brand small{font-size:10px}.headbuttons{margin-left:0}.grid.three,.grid.two,.grid.four,.zonegrid,.workoutcards,.coolcards,.scoregrid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:12px}.team h3{font-size:20px}.team p{font-size:12px}.zonecard .ex{font-size:13px}.exercise .name{font-size:13px}main{padding:10px 9px 110px}.btn{padding:8px;font-size:10px}.controls{gap:4px}.sectiontitle{font-size:22px}}
+
+/* V2 & V3: 10 zonas em 5x2 + cronômetro visível */
+@media (min-width:1051px){
+  [data-page="4"] .zonegrid{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px}
+  [data-page="4"] .zonecard{min-height:0;padding:10px 11px;border-radius:11px}
+  [data-page="4"] .zonecard .zonenum{font-size:clamp(14px,1.15vw,18px)}
+  [data-page="4"] .zonecard .ex{font-size:clamp(14px,1.2vw,19px);line-height:1.22}
+  [data-page="4"] .roundinfo{margin:4px 0 8px}
+  [data-page="4"] .sectiontitle{font-size:clamp(19px,2vw,27px)}
+  [data-page="4"] .timerbox{margin-top:8px;padding:8px 14px}
+  [data-page="4"] .timerbox .digits{font-size:clamp(56px,6.8vh,84px);line-height:1}
+  [data-page="4"] .timerbox .sub{margin-top:4px}
+}
+@media (min-width:1051px) and (max-height:750px){
+  [data-page="4"] .zonecard{padding:8px 10px}
+  [data-page="4"] .timerbox .digits{font-size:54px}
+}
+
+/* V4 — modo TV responsivo e tela cheia */
+@media (min-width:1051px) and (min-height:650px){
+  main{max-width:none;width:100%;padding:10px 14px 68px}
+  .view.active[data-page="3"],.view.active[data-page="4"],.view.active[data-page="6"]{display:flex;flex-direction:column;flex:1 1 auto;min-height:100%}
+  [data-page="3"] .roundinfo,[data-page="4"] .roundinfo,[data-page="6"] .roundinfo{flex:0 0 auto}
+  [data-page="3"] .workoutcards,[data-page="4"] .zonegrid,[data-page="6"] .coolcards{flex:1 1 auto;min-height:0;align-items:stretch}
+  [data-page="3"] .exercise,[data-page="6"] .exercise{min-height:0;padding:clamp(14px,2.3vh,32px);gap:clamp(7px,1.2vh,16px)}
+  [data-page="3"] .exercise .num,[data-page="6"] .exercise .num{font-size:clamp(15px,1.3vw,23px)}
+  [data-page="3"] .exercise .name,[data-page="6"] .exercise .name{font-size:clamp(19px,1.7vw,30px);line-height:1.2}
+  [data-page="4"] .zonecard{min-height:0;padding:clamp(10px,1.15vh,18px) clamp(11px,1.2vw,18px)!important}
+  [data-page="4"] .zonecard .zonenum{font-size:clamp(15px,1.2vw,20px)!important}
+  [data-page="4"] .zonecard .ex{font-size:clamp(14px,1.25vw,21px)!important;line-height:1.24!important}
+  [data-page="3"] .timerbox,[data-page="4"] .timerbox,[data-page="6"] .timerbox{flex:0 0 auto;margin-top:auto;padding:clamp(10px,1.5vh,18px) 16px}
+  [data-page="3"] .timerbox .digits,[data-page="4"] .timerbox .digits,[data-page="6"] .timerbox .digits{font-size:clamp(75px,12vh,135px)!important;line-height:1!important}
+  [data-page="3"] .timerbox .phase,[data-page="4"] .timerbox .phase,[data-page="6"] .timerbox .phase{font-size:clamp(14px,1.25vw,19px)}
+  [data-page="3"] .timerbox .sub,[data-page="4"] .timerbox .sub,[data-page="6"] .timerbox .sub{font-size:clamp(13px,1.05vw,17px)}
+}
+@media (min-width:1051px) and (min-height:650px) and (max-height:800px){
+  [data-page="3"] .timerbox .digits,[data-page="4"] .timerbox .digits,[data-page="6"] .timerbox .digits{font-size:clamp(64px,10vh,100px)!important}
+}
+:fullscreen,:fullscreen body{width:100%;height:100%;min-height:100%}
+:fullscreen main{max-width:none;width:100%;flex:1;display:flex;flex-direction:column;padding-bottom:68px}
+:fullscreen .view.active{flex:1;display:flex;flex-direction:column}
+:fullscreen .view.active[data-page="3"],:fullscreen .view.active[data-page="4"],:fullscreen .view.active[data-page="6"]{height:100%}
+:fullscreen .view.active[data-page="3"] .workoutcards,:fullscreen .view.active[data-page="4"] .zonegrid,:fullscreen .view.active[data-page="6"] .coolcards{flex:1 1 auto;min-height:0;align-items:stretch}
+:fullscreen .view.active[data-page="3"] .timerbox,:fullscreen .view.active[data-page="4"] .timerbox,:fullscreen .view.active[data-page="6"] .timerbox{margin-top:auto}
+:fullscreen .view.active[data-page="5"]{justify-content:space-between}
+</style></head><body>
+<header><div class="logo"><img id="ciaLogo" src="logo-cia.png" alt="Companhia Athletica"><div class="fallback">Companhia<br>Athletica</div></div><div class="brand"><strong>HYROX TRAINING CLUB</strong><small>MANAUS • STUDIO 5</small></div><div class="headbuttons"><button type="button" class="btn" id="hub">⌂ HUB</button><button type="button" class="btn" id="sound">◖ SOM OFF</button><button type="button" class="btn" id="fullscreen">⛶ TELA CHEIA</button></div></header>
+<main>
+<section class="view active" data-page="0">
+  <div class="card hero">
+    <div class="icon">🥂</div>
+    <div>
+      <div class="kicker">AULÃO ESPECIAL • STUDIO 5</div>
+      <h1 style="margin:6px 0">NEW YEAR <span class="blue">TEAM POWER</span></h1>
+      <p class="sub">AULA DE ANO NOVO • NOVOS CICLOS, FOCO E SUPERAÇÃO</p>
+    </div>
+    <div class="grid four" style="width:min(900px,100%)">
+      <div class="metric"><b>03:00</b>AQUECIMENTO</div>
+      <div class="metric"><b>39:00</b>PARTNER WORK</div>
+      <div class="metric"><b>04:53</b>DESAFIO THUNDER</div>
+      <div class="metric"><b>05:00</b>COOLDOWN</div>
+    </div>
+    <p class="note">Warm up 30s/10s x5 • Partner Work 5x (07:00 Work / 01:00 Rest) • Desafio Thunder: 04:53</p>
+  </div>
+</section>
+<section class="view" data-page="1"><div class="titleline"><div><div class="kicker">AULA DE ANO NOVO • STUDIO 5</div><h1>AULA DE ANO NOVO – TS</h1></div><div class="badges"><span class="badge">ANO NOVO ✨</span><span class="badge">OUTPUT UNDER DURESS</span><span class="badge">STUDIO 5</span><span class="badge">1–40 ATLETAS</span></div></div><div class="sectiontag">ORIENTAÇÕES DO COACH</div><div class="grid three" style="margin-top:10px"><div class="card info"><div class="eyebrow">INTENSIDADE</div><div class="big">RPE 7–8</div><p>Ritmo controlado em dupla (RPE 7–8) com foco em constância durante os 5 rounds de 7 minutos.</p></div><div class="card info"><div class="eyebrow">FORMATO</div><div class="big">PARTNER WORK</div><p>5 rounds de 07:00 trabalho / 01:00 descanso em 5 zonas de parceria (39 min).</p></div><div class="card info"><div class="eyebrow">CAPACIDADE STUDIO 5</div><div class="big">1–40<br>ATLETAS</div><p>Distribuição automática de equipes na aba de rodízio conforme o número de atletas da aula.</p></div><div class="card info"><div class="eyebrow">AQUECIMENTO</div><div class="big">3 MIN</div><p>5 rounds de 30s trabalho / 10s descanso: Walkout Pushup, Good Mornings, Sumo Squats, Overhead Situp e 90-90 Transitions.</p></div><div class="card info"><div class="eyebrow">DESAFIO FINAL</div><div class="big">04:53</div><p>Desafio Thunder (Thunderstruck): 1 burpee a cada "Thunder"; no aguardo, isometria do agachamento.</p></div><div class="card info"><div class="eyebrow">FLUXO</div><div class="big">LATERAL</div><p>Deslocamento pelas laterais; não cruzar a faixa central dos Sleds nem a área de arremesso de Wall Balls.</p></div></div></section>
+<section class="view" data-page="2"><div class="roundinfo"><div><div class="sectiontag">TURMA / RODÍZIO</div><div class="sectiontitle">DISTRIBUIÇÃO DOS ATLETAS</div></div><div class="selectrow"><label for="athletes">ATLETAS:</label><select id="athletes"></select></div></div><div class="status" id="teamstatus"></div><div class="grid four" id="teamcards"></div></section>
+<section class="view" data-page="3"><div class="roundinfo"><div><div class="sectiontag">AQUECIMENTO</div><div class="sectiontitle">WARM UP • 3 MIN (30S / 10S • 5 ROUNDS)</div></div><div id="warmround" class="sectiontag">ROUND 1/5</div></div><div class="workoutcards" id="warmcards"></div><div class="timerbox" id="timerwarm"><div class="phase" id="warmphase">● TRABALHO</div><div class="sub" id="warmlabel">30s WORK / 10s REST • ROUND 1/5</div><div class="digits" id="warmdigits">00:30</div><div class="bar"><div class="barfill" id="warmbar"></div></div></div></section>
+<section class="view" data-page="4"><div class="roundinfo"><div><div class="sectiontag">TREINO PRINCIPAL</div><div class="sectiontitle">PARTNER WORK • 07:00 WORK / 01:00 REST (5 ROUNDS)</div></div><div class="roundcontrols"><span id="mainround" class="sectiontag">GIRO #1</span><button type="button" class="btn go" id="nextStationBtn">↻ PRÓXIMA TROCA</button><button type="button" class="btn" id="resetStationBtn">RESET GIRO</button></div></div><div class="zonegrid" id="zonecards"></div><div class="timerbox" id="timermain"><div class="phase" id="mainphase">● TRABALHO</div><div class="sub" id="mainlabel">ROUND 1/5 • GIRO #1</div><div class="digits" id="maindigits">07:00</div><div class="bar"><div class="barfill" id="mainbar"></div></div><div class="sub" id="mainremain">07:00 RESTANTES</div></div></section>
+<section class="view" data-page="5">
+  <div class="sectiontag">INDIVIDUAL CHALLENGE • AULA DE ANO NOVO</div>
+  <div class="sectiontitle">DESAFIO THUNDER • THUNDERSTRUCK (04:53)</div>
+  <div class="challengeheadline">DESAFIO THUNDER • 04:53</div>
+  <div class="challengedesc">A CADA "THUNDER" = 1 BURPEE • ESPERA = ISOMETRIA DO AGACHAMENTO</div>
+  <div class="timerbox" id="timerchallenge">
+    <div class="phase" id="challengephase">● TRABALHO</div>
+    <div class="digits" id="challengedigits">04:53</div>
+    <div class="bar"><div class="barfill" id="challengebar"></div></div>
+  </div>
+  <div class="spacer"></div>
+  <div class="winner">DESAFIO INDIVIDUAL • SEM PLACAR POR EQUIPE</div>
+  <p class="hint">Cada atleta faz 1 burpee a cada "Thunder" em Thunderstruck (04:53) e segura na isometria do agachamento nos intervalos.</p>
+</section>
+<section class="view" data-page="6"><div class="roundinfo"><div><div class="sectiontag">DESAQUECIMENTO</div><div class="sectiontitle">COOL-DOWN & RECOVERY • 5 MIN</div></div></div><div class="coolcards" id="coolcards"></div><div class="timerbox" id="timercool"><div class="phase" id="coolphase">● RECUPERAÇÃO</div><div class="sub" id="coollabel">ROUND 1/5 • Caminhada leve / respiração</div><div class="digits" id="cooldigits">01:00</div><div class="bar"><div class="barfill" id="coolbar"></div></div></div></section>
+</main><nav class="controls"><button type="button" class="btn" id="prev">◀</button><span class="pagecount" id="pagecount">1 / 7</span><button type="button" class="btn" id="next">▶</button><button type="button" class="btn" id="auto">AUTO OFF</button><button type="button" class="btn go" id="start">▶ INICIAR AULA</button><button type="button" class="btn pause" id="pause">Ⅱ PAUSAR</button><button type="button" class="btn reset" id="reset">RESET</button><button type="button" class="btn" id="back">← PERSONALIZADOS</button></nav>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);const totalPages=7;let page=0,sound=false,autonext=false,clock=null,last=0,stationCycle=1;
+const warm=[
+  'Walkout Pushup (30s)',
+  'Good Mornings (30s)',
+  'Sumo Squats (30s)',
+  'Overhead Situp • 90-90 Transitions (R5)'
+];
+const cool=['Caminhada leve / respiração','Mobilidade de tornozelos','Alongamento de quadríceps','Mobilidade de quadril','Alongamento de ombros'];
+const zones=[
+  {name:'ZONE 1 • P1',ex:'01:00 SkiErg @ RPE 7',pacer:true,zone:1},
+  {name:'ZONE 1 • P2',ex:'Low Squat Hold',pacer:false,zone:1},
+  {name:'ZONE 2 • P1',ex:'20x KB Z Press',pacer:false,zone:2},
+  {name:'ZONE 2 • P2',ex:'Run @ RPE 8',pacer:false,zone:2},
+  {name:'ZONE 3 • P1',ex:'20m Sled Pull',pacer:true,zone:3},
+  {name:'ZONE 3 • P2',ex:'RowErg @ RPE 7 (restante)',pacer:false,zone:3},
+  {name:'ZONE 4 • P1',ex:'20x DB Skier Swing',pacer:false,zone:4},
+  {name:'ZONE 4 • P2',ex:'Burpees Chest to Floor',pacer:false,zone:4},
+  {name:'ZONA 5 • P1',ex:'20x Sandbag Split Squat Front Rack',pacer:false,zone:5},
+  {name:'ZONA 5 • P2',ex:'KB Farmer\'s March',pacer:false,zone:5}
+];
+const defs={
+  warm:{durations:[30,10],count:5,round:0,phase:0,remaining:30,running:false},
+  main:{durations:[420,60],count:5,round:0,phase:0,remaining:420,running:false},
+  challenge:{durations:[293],count:1,round:0,phase:0,remaining:293,running:false},
+  cool:{durations:[60],count:5,round:0,phase:0,remaining:60,running:false}
+};
+const pageKeys={3:'warm',4:'main',5:'challenge',6:'cool'};
+function fmt(s){s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function current(){return pageKeys[page]}
+function beep(){if(!sound)return;try{const C=window.AudioContext||window.webkitAudioContext;const a=new C(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=760;g.gain.value=.07;o.start();o.stop(a.currentTime+.14);o.onended=()=>a.close()}catch(e){}}
+function stop(){if(clock){clearInterval(clock);clock=null}Object.values(defs).forEach(x=>x.running=false)}
+function render(){document.querySelectorAll('.view').forEach((el,i)=>el.classList.toggle('active',i===page));$('pagecount').textContent=(page+1)+' / '+totalPages;$('prev').disabled=page===0;$('next').disabled=page===totalPages-1;let k=current();$('start').textContent=k?'▶ '+(defs[k].running?'EM ANDAMENTO':'INICIAR '+({warm:'AQUECIMENTO',main:'TREINO PRINCIPAL',challenge:'DESAFIO',cool:'COOL-DOWN'}[k])):'▶ INICIAR AULA';$('start').disabled=!k||!!defs[k]?.running;$('pause').disabled=!k||!defs[k]?.running;$('reset').disabled=!k;if(k)draw(k)}
+function go(p){if(p<0||p>=totalPages)return;stop();page=p;render()}
+function nextPhase(k){let t=defs[k];if(t.phase<t.durations.length-1){t.phase++;t.remaining=t.durations[t.phase];beep();return}t.phase=0;t.round++;if(k==='main'&&t.phase===0){stationCycle=1;}if(t.round>=t.count){t.round=t.count-1;t.remaining=0;stop();beep();if(autonext&&page<totalPages-1)setTimeout(()=>go(page+1),100);return}t.remaining=t.durations[0];beep()}
+function tick(){let k=current();if(!k||!defs[k].running)return;let now=performance.now(),dt=(now-last)/1000;last=now;let t=defs[k];t.remaining-=dt;while(t.remaining<=0&&t.running){let overflow=-t.remaining;nextPhase(k);if(!t.running)break;t.remaining-=overflow}draw(k)}
+function start(){let k=current();if(!k)return;stop();let t=defs[k];if(t.remaining<=0){t.round=0;t.phase=0;t.remaining=t.durations[0]}t.running=true;last=performance.now();clock=setInterval(tick,100);render()}
+function pause(){stop();render()}
+function reset(){let k=current();if(!k)return;stop();let t=defs[k];t.round=0;t.phase=0;t.remaining=t.durations[0];if(k==='main')stationCycle=1;render()}
+function draw(k){
+  let t=defs[k],rest=t.phase===1,root=$('timer'+k),base=t.durations[t.phase]||1;
+  root.classList.toggle('rest',rest);
+  $(k+'digits').textContent=fmt(t.remaining);
+  $(k+'bar').style.width=Math.max(0,Math.min(100,t.remaining/base*100))+'%';
+  $(k+'phase').textContent=rest?'● DESCANSO':k==='cool'?'● RECUPERAÇÃO':'● TRABALHO';
+  if(k==='warm'){
+    const names=['Walkout Pushup','Good Mornings','Sumo Squats','Overhead Situp','90-90 Transitions'];
+    $('warmround').textContent='ROUND '+(t.round+1)+'/'+t.count;
+    $('warmlabel').textContent=(rest?'DESCANSO 10s':'TRABALHO 30s')+' • '+names[t.round%names.length];
+    document.querySelectorAll('#warmcards .exercise').forEach((el,i)=>{el.classList.toggle('amrap-active',t.running&&!rest&&i===(t.round%4));el.classList.toggle('current',!rest&&i===(t.round%4));el.classList.toggle('done',i<(t.round%4))});
+  }
+  if(k==='cool'){
+    $('coollabel').textContent='ROUND '+(t.round+1)+'/'+t.count+' • '+cool[t.round];
+    document.querySelectorAll('#coolcards .exercise').forEach((el,i)=>{el.classList.toggle('current',i===t.round);el.classList.toggle('done',i<t.round)});
+  }
+  if(k==='main'){
+    const shift=(stationCycle-1)%zones.length;
+    const cards=document.querySelectorAll('#zonecards .zonecard');
+    cards.forEach((el,i)=>{
+      const z=zones[(i+shift)%zones.length];
+      const isPacer=z.pacer;
+      el.className='zonecard '+(isPacer?'pacer ':'')+(i===0?'selected':'');
+      el.innerHTML=`<div class="zonenum">${z.name}</div><div class="ex">${z.ex}</div>${isPacer?'<div class="tagpacer">↻ CONTROLE DE GIRO</div>':'<div class="tagpacer">ZONA '+z.zone+'</div>'}`;
+    });
+    $('mainround').textContent='ROUND '+(t.round+1)+'/'+t.count+' • GIRO #'+stationCycle;
+    $('mainlabel').textContent=(rest?'DESCANSO 01:00':'TRABALHO 07:00')+' • GIRO #'+stationCycle;
+    $('mainremain').textContent=fmt(t.remaining)+' RESTANTES';
+  }
+}
+function initCards(){
+  warm.forEach((s,i)=>$('warmcards').insertAdjacentHTML('beforeend',`<div class="exercise"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="name">${s}</span><span class="desc">${i===3?'30s WORK / 10s REST':'30s WORK / 10s REST'}</span></div>`));
+  cool.forEach((s,i)=>$('coolcards').insertAdjacentHTML('beforeend',`<div class="exercise"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="name">${s}</span><span class="desc">60s</span></div>`));
+  zones.forEach((z,i)=>$('zonecards').insertAdjacentHTML('beforeend',`<div class="zonecard ${z.pacer?'pacer':''}"><div class="zonenum">Z${i+1} • ${z.name}</div><div class="ex">${z.ex}</div>${z.pacer?'<div class="tagpacer">↻ CONTROLE DE GIRO</div>':'<div class="tagpacer">ESTAÇÃO</div>'}</div>`));
+}
+
+function teams(){let n=Number($('athletes').value),count=Math.ceil(n/4),names='ABCDEFGHIJ',sizes=Array.from({length:count},(_,i)=>Math.floor(n/count)+(i<n%count?1:0)),starts=Array.from({length:count},(_,i)=>(i*2)%zones.length);$('teamstatus').textContent=(n>32?'⚠ TURMA ACIMA DO LIMITE OPERACIONAL RECOMENDADO (32) • AVALIAR ESPAÇO E SEGURANÇA • ':'✓ ')+n+' ATLETAS • '+count+' EQUIPES • MÁX. 4/GRUPO • 5 ZONAS (PARCEIROS)';$('teamcards').innerHTML='';sizes.forEach((size,i)=>$('teamcards').insertAdjacentHTML('beforeend',`<div class="card team"><h3>EQUIPE ${names[i]}</h3><p>${size} ATLETA${size>1?'S':''}</p><p style="color:#cbd5e1;margin-top:8px">INÍCIO → <b style="color:#fff">Z${starts[i]+1} • ${zones[starts[i]].name}</b></p></div>`))}
+for(let n=1;n<=40;n++)$('athletes').add(new Option(n,n));$('athletes').value='32';$('athletes').onchange=teams;
+$('nextStationBtn').onclick=()=>{stationCycle++;beep();draw('main')};
+$('resetStationBtn').onclick=()=>{stationCycle=1;draw('main')};
+$('prev').onclick=()=>go(page-1);$('next').onclick=()=>go(page+1);$('start').onclick=start;$('pause').onclick=pause;$('reset').onclick=reset;$('auto').onclick=()=>{autonext=!autonext;$('auto').textContent='AUTO '+(autonext?'ON':'OFF')};$('sound').onclick=()=>{sound=!sound;$('sound').textContent='◖ SOM '+(sound?'ON':'OFF');if(sound)beep()};$('fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.()};
+function back(){if(document.referrer&&new URL(document.referrer).origin===location.origin){history.back()}else location.href='index.html'}$('back').onclick=back;$('hub').onclick=back;
+const logo=$('ciaLogo');let tried=false;logo.onerror=()=>{if(!tried){tried=true;logo.src='../logo-cia.png'}else{logo.style.display='none';document.querySelector('.fallback').style.display='block'}};
+initCards();teams();render();})();
+</script></body></html>
