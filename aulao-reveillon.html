@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HYROX Studio 5 | Réveillon Broadcast Board</title>
+<style>
+:root{
+  --bg:#07090e;
+  --surface:#0f131d;
+  --surface-2:#161c2a;
+  --border:#263044;
+  --ink:#f4f6fb;
+  --muted:#8d9bb3;
+  --champagne:#e8c56b;
+  --champagne-soft:rgba(232,197,107,.14);
+  --work:#38bdf8;
+  --rest:#f59e0b;
+  --ok:#34d399;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at 85% 0%, rgba(232,197,107,.09), transparent 42%), var(--bg);
+  color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+}
+button,select{font:inherit}
+
+/* Top Broadcast Bar */
+.topbar{
+  display:flex;align-items:center;gap:16px;
+  padding:10px 20px;min-height:70px;
+  border-bottom:1px solid var(--border);
+  background:rgba(10,13,21,.92);
+  backdrop-filter:blur(8px);
+}
+.logo{
+  background:#fff;border-radius:10px;width:168px;height:50px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;
+  border:1px solid var(--champagne);
+}
+.logo img{width:100%;height:100%;object-fit:contain;padding:4px}
+.logo .fallback{display:none;color:#0f131d;font-size:15px;font-weight:900;text-align:center;line-height:1.1}
+.brand{border-left:1px solid var(--border);padding-left:16px}
+.brand strong{display:block;font-size:17px;letter-spacing:.18em;color:var(--champagne)}
+.brand small{display:block;font-size:11px;letter-spacing:.14em;color:var(--muted);margin-top:2px}
+.head-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+
+/* Editorial Stage Tabs */
+.stage-nav{
+  display:flex;gap:6px;padding:10px 20px;
+  border-bottom:1px solid var(--border);
+  background:#0b0e16;overflow-x:auto;
+}
+.tab{
+  background:transparent;border:1px solid transparent;color:var(--muted);
+  padding:8px 14px;border-radius:8px;cursor:pointer;
+  font-size:12px;font-weight:800;letter-spacing:.08em;white-space:nowrap;
+}
+.tab:hover{color:var(--ink);background:var(--surface)}
+.tab.active{
+  color:var(--champagne);background:var(--champagne-soft);
+  border-color:rgba(232,197,107,.45);
+}
+
+.btn{
+  background:var(--surface-2);border:1px solid var(--border);color:var(--ink);
+  border-radius:9px;padding:9px 13px;cursor:pointer;
+  font-size:12px;font-weight:800;letter-spacing:.05em;white-space:nowrap;
+}
+.btn:hover{border-color:var(--champagne)}
+.btn.go{background:#0c3b29;border-color:#1b7352;color:#6ee7b7}
+.btn.pause{color:var(--champagne);border-color:#6b5620}
+.btn.reset{color:#fda4af;border-color:#6e2535}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+
+/* Main Split Layout */
+main{
+  flex:1;display:grid;grid-template-columns:minmax(0,1fr) 310px;
+  gap:18px;padding:16px 20px 84px;max-width:1840px;width:100%;margin:0 auto;
+}
+.view{display:none}
+.view.active{display:flex;flex-direction:column;gap:14px;min-height:100%}
+
+/* Editorial Hero */
+.hero-split{
+  display:grid;grid-template-columns:1.25fr .75fr;gap:16px;flex:1;
+}
+.panel{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;
+}
+.kicker{font-size:11px;font-weight:900;letter-spacing:.18em;color:var(--champagne)}
+h1{font-size:clamp(30px,4vw,52px);line-height:1.03;margin:8px 0 12px;font-weight:900}
+h1 span{color:var(--champagne)}
+.lead{color:var(--muted);font-size:15px;line-height:1.6;margin:0}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:14px}
+.kpi b{display:block;font-size:26px;color:var(--champagne)}
+.kpi span{font-size:11px;letter-spacing:.1em;color:var(--muted)}
+
+.agenda-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.agenda-item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 14px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);
+}
+.agenda-item strong{font-size:14px}
+.agenda-item em{font-style:normal;font-size:12px;color:var(--champagne);font-weight:800}
+
+/* Cards & Grids */
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.note-card{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--champagne);border-radius:12px;padding:16px}
+.note-card h3{margin:4px 0 8px;font-size:17px}
+.note-card p,.note-card ul{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.note-card ul{padding-left:18px}
+
+/* Warmup & Cooldown Rows */
+.row-list{display:flex;flex-direction:column;gap:8px;flex:1}
+.row-item{
+  display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:14px;
+  background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:14px 18px;
+}
+.row-item.active{border-color:var(--champagne);background:var(--champagne-soft)}
+.row-item.done{opacity:.55}
+.row-idx{font-size:14px;font-weight:900;color:var(--champagne)}
+.row-title{font-size:18px;font-weight:800}
+.row-meta{font-size:12px;color:var(--muted);font-weight:800}
+
+/* 8 Zones Board (4x2) */
+.zones-board{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));
+  gap:10px;flex:1;
+}
+.zone-tile{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;
+}
+.zone-tile.clock{border-top:4px solid var(--champagne)}
+.zone-tile.selected{border-color:var(--champagne);background:#171d2c}
+.zone-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:900;color:var(--champagne)}
+.zone-ex{font-size:18px;font-weight:900;line-height:1.25}
+.zone-sub{font-size:11px;color:var(--muted);letter-spacing:.06em}
+
+/* Final Challenge + Last Team Standing 4-Team / 10-Pt Board */
+.challenge-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:14px;flex:1}
+.stations-stack{display:flex;flex-direction:column;gap:8px}
+.station-box{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:13px 15px}
+.station-box small{display:block;color:var(--champagne);font-size:11px;font-weight:900;letter-spacing:.1em}
+.station-box strong{font-size:18px}
+
+.scoreboard{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+}
+.team-board{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+}
+.team-board.leader{border-color:var(--champagne);box-shadow:0 0 0 1px rgba(232,197,107,.35)}
+.team-head{display:flex;justify-content:space-between;align-items:center}
+.team-head h3{margin:0;font-size:20px;color:var(--champagne)}
+.team-pts{font-size:48px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.pips{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.pip{height:10px;border-radius:3px;background:#1f283a;border:1px solid #33425e}
+.pip.on{background:var(--champagne);border-color:var(--champagne)}
+.team-actions{display:flex;gap:8px}
+.team-actions .btn{flex:1;font-size:18px;padding:8px}
+
+/* Clock Rail (Right Sidebar) */
+.rail{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:18px;display:flex;flex-direction:column;gap:14px;align-self:start;position:sticky;top:16px;
+}
+.timerbox{
+  --work-color:var(--work);
+  --rest-color:var(--rest);
+  background:#070a10;border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;
+}
+.timerbox .phase{font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--work-color);text-align:left}
+.timerbox .digits{
+  font-size:clamp(46px,4.2vw,68px);font-weight:900;line-height:1.08;
+  color:var(--work-color);font-variant-numeric:tabular-nums;margin:8px 0;
+}
+.timerbox.rest .phase,.timerbox.rest .digits{color:var(--rest-color)}
+.bar{height:8px;border-radius:999px;background:#172033;overflow:hidden}
+.barfill{height:100%;width:100%;background:var(--work-color);transition:width .15s linear}
+.timerbox.rest .barfill{background:var(--rest-color)}
+.rail-meta{font-size:12px;color:var(--muted);line-height:1.5}
+.rail-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+
+/* Bottom Dock */
+.dock{
+  position:fixed;bottom:0;left:0;right:0;
+  background:rgba(10,13,21,.95);border-top:1px solid var(--border);
+  display:flex;justify-content:center;align-items:center;gap:8px;padding:10px 14px;z-index:10;flex-wrap:wrap;
+}
+
+/* Teams Grid */
+.team-card{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--champagne);border-radius:12px;padding:16px}
+.team-card h3{margin:0 0 6px;font-size:22px;color:var(--champagne)}
+.select-row{display:flex;align-items:center;gap:10px}
+.select-row select{background:var(--surface-2);color:var(--ink);border:1px solid var(--border);border-radius:9px;padding:8px 12px;font-size:15px}
+
+@media(max-width:1100px){
+  main{grid-template-columns:1fr}
+  .rail{position:static}
+  .hero-split,.challenge-grid{grid-template-columns:1fr}
+  .zones-board{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
+}
+@media(max-width:680px){
+  .kpi-strip,.grid-2,.grid-3,.grid-4,.scoreboard,.zones-board{grid-template-columns:1fr}
+}
+:fullscreen main{max-width:none}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">
+    <img id="ciaLogo" src="logo-cia.png" alt="Companhia Athletica">
+    <div class="fallback">Companhia<br>Athletica</div>
+  </div>
+  <div class="brand">
+    <strong>HYROX STUDIO 5</strong>
+    <small>RÉVEILLON BROADCAST • MANAUS</small>
+  </div>
+  <div class="head-actions">
+    <button type="button" class="btn" id="sound">◖ SOM OFF</button>
+    <button type="button" class="btn" id="fullscreen">⛶ TELA CHEIA</button>
+    <button type="button" class="btn" id="back">← HUB</button>
+  </div>
+</header>
+
+<nav class="stage-nav" aria-label="Etapas do aulão">
+  <button type="button" class="tab active" data-go="0">01 • CAPA</button>
+  <button type="button" class="tab" data-go="1">02 • BRIEFING</button>
+  <button type="button" class="tab" data-go="2">03 • EQUIPES</button>
+  <button type="button" class="tab" data-go="3">04 • AQUECIMENTO (3M)</button>
+  <button type="button" class="tab" data-go="4">05 • CORRIDA COMPROMETIDA (25M)</button>
+  <button type="button" class="tab" data-go="5">06 • DESAFIO FINAL (20M • 10 PTS)</button>
+  <button type="button" class="tab" data-go="6">07 • DESACELERAÇÃO (4M)</button>
+</nav>
+
+<main>
+  <section class="view active" data-page="0">
+    <div class="hero-split">
+      <div class="panel">
+        <div class="kicker">EDIÇÃO DE ANO NOVO • STUDIO 5</div>
+        <h1>NEW YEAR <span>LAST TEAM</span> EDITION</h1>
+        <p class="lead">Layout editorial em painel lateral com cronômetro contínuo, rodízio em 8 zonas onde a Zona 1 dita o ritmo e placar final de 4 equipes até 10 pontos.</p>
+        <div class="kpi-strip">
+          <div class="kpi"><b>03:00</b><span>AQUECIMENTO</span></div>
+          <div class="kpi"><b>25:00</b><span>CORRIDA COMPROMETIDA</span></div>
+          <div class="kpi"><b>20:00</b><span>DESAFIO FINAL</span></div>
+          <div class="kpi"><b>04:00</b><span>DESACELERAÇÃO</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="kicker">RUN OF SHOW</div>
+        <div class="agenda-list">
+          <div class="agenda-item"><strong>Aquecimento (30s/10s ×5)</strong><em>03 MIN</em></div>
+          <div class="agenda-item"><strong>Corrida Comprometida (Zona 1 = Cronômetro)</strong><em>25 MIN</em></div>
+          <div class="agenda-item"><strong>O Desafio Final (AMRAP Equipes • 10 pts)</strong><em>20 MIN</em></div>
+          <div class="agenda-item"><strong>Desaceleração</strong><em>04 MIN</em></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" data-page="1">
+    <div class="grid-3">
+      <div class="note-card">
+        <div class="kicker">BLOCO 1 • 3 MIN</div>
+        <h3>Aquecimento</h3>
+        <p>INTERVALS 30s trabalho / 10s descanso (5 séries): Bootstrapper, OH Bowler Lunge, 90-90 Transitions, Extreme Climber Push-ups e Hamstring Bridge.</p>
+      </div>
+      <div class="note-card">
+        <div class="kicker">BLOCO 2 • 25 MIN</div>
+        <h3>Corrida Comprometida</h3>
+        <p>Zona 1 é o cronômetro (25x DB Thrusters). Demais zonas em rodízio contínuo com RPE 7–8.</p>
+      </div>
+      <div class="note-card">
+        <div class="kicker">BLOCO 3 • 20 MIN</div>
+        <h3>Desafio Final (10 pts)</h3>
+        <p>AMRAP em equipes com 4 estações (400m SkiErg, 30x Wallballs, 400m RowErg, 30x Burpees Chest to Floor) e placar até 10 pontos.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="note-card">
+        <div class="kicker">NOTAS DO TREINADOR</div>
+        <h3>Diretrizes de Turma</h3>
+        <ul>
+          <li>Divida a turma em grupos e distribua pelas zonas.</li>
+          <li>Mantenha o aquecimento rápido e simples.</li>
+          <li>Respeite o corredor lateral de deslocamento.</li>
+        </ul>
+      </div>
+      <div class="note-card">
+        <div class="kicker">ENCERRAMENTO • 4 MIN</div>
+        <h3>Desaceleração</h3>
+        <p>Retorno gradual à calma, controle respiratório e mobilidade leve ao final do desafio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" data-page="2">
+    <div class="panel" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div>
+        <div class="kicker">DIVISÃO OPERACIONAL</div>
+        <strong id="teamStatus" style="font-size:16px"></strong>
+      </div>
+      <div class="select-row">
+        <label for="athletes">ATLETAS:</label>
+        <select id="athletes"></select>
+      </div>
+    </div>
+    <div class="grid-4" id="teamCards"></div>
+  </section>
+
+  <section class="view" data-page="3">
+    <div class="panel" style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div class="kicker">FORMATO: INTERVALS • TRABALHO 00:30 · DESCANSO 00:10 · SÉRIES 5</div>
+        <strong style="font-size:22px">Aquecimento — 3 MIN</strong>
+      </div>
+      <span class="kicker" id="warmRound">SÉRIE 1/5</span>
+    </div>
+    <div class="row-list" id="warmList"></div>
+  </section>
+
+  <section class="view" data-page="4">
+    <div class="panel" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div>
+        <div class="kicker">FORMATO: INTERVALS • TRABALHO 25:00 • ZONA 1 É O CRONÔMETRO</div>
+        <strong style="font-size:22px">Corrida Comprometida — 25 MIN</strong>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="kicker" id="cycleLabel">GIRO #1</span>
+        <button type="button" class="btn go" id="nextCycle">↻ PRÓXIMA TROCA</button>
+        <button type="button" class="btn" id="resetCycle">RESET GIRO</button>
+      </div>
+    </div>
+    <div class="zones-board" id="zonesBoard"></div>
+  </section>
+
+  <section class="view" data-page="5">
+    <div class="panel" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div>
+        <div class="kicker">AMRAP: DESAFIO EM EQUIPES • FORMATO: INTERVALS • TRABALHO 20:00</div>
+        <strong style="font-size:22px">O Desafio Final — Placar 4 Equipes (Meta: 10 pts)</strong>
+      </div>
+      <button type="button" class="btn reset" id="resetScores">ZERAR PLACAR</button>
+    </div>
+    <div class="challenge-grid">
+      <div class="stations-stack">
+        <div class="station-box"><small>ZONA 1 • ESTAÇÃO 1</small><strong>400m SkiErg</strong></div>
+        <div class="station-box"><small>ZONA 1 • ESTAÇÃO 2</small><strong>30x Wallballs</strong></div>
+        <div class="station-box"><small>ZONA 1 • ESTAÇÃO 3</small><strong>400m RowErg</strong></div>
+        <div class="station-box"><small>ZONA 1 • ESTAÇÃO 4</small><strong>30x Burpees Chest to Floor</strong></div>
+      </div>
+      <div class="scoreboard" id="scoreboard"></div>
+    </div>
+  </section>
+
+  <section class="view" data-page="6">
+    <div class="panel">
+      <div class="kicker">ENCERRAMENTO</div>
+      <strong style="font-size:22px">Desaceleração — 4 MIN</strong>
+    </div>
+    <div class="row-list" id="coolList"></div>
+  </section>
+</main>
+
+<aside class="rail">
+  <div class="kicker" id="railTag">CRONÔMETRO DO BLOCO</div>
+  <div class="timerbox" id="timerBox">
+    <div class="phase" id="phaseLabel">● PRONTO</div>
+    <div class="digits" id="digits">03:00</div>
+    <div class="bar"><div class="barfill" id="barFill"></div></div>
+  </div>
+  <div class="rail-meta" id="railMeta">Selecione uma aba de treino para iniciar.</div>
+  <div class="rail-btns">
+    <button type="button" class="btn go" id="startBtn">▶ INICIAR</button>
+    <button type="button" class="btn pause" id="pauseBtn">Ⅱ PAUSAR</button>
+    <button type="button" class="btn reset" id="resetBtn">RESET</button>
+    <button type="button" class="btn" id="autoBtn">AUTO OFF</button>
+  </div>
+</aside>
+
+<footer class="dock">
+  <button type="button" class="btn" id="prevBtn">◀ ANTERIOR</button>
+  <span class="kicker" id="pageCount">1 / 7</span>
+  <button type="button" class="btn" id="nextBtn">PRÓXIMA ▶</button>
+</footer>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const MAX_PTS=10;
+const TEAMS=['Equipe A','Equipe B','Equipe C','Equipe D'];
+let scores=[0,0,0,0];
+let page=0,cycle=1,sound=false,autoNext=false,clock=null,last=0;
+
+const warmItems=[
+  ['Bootstrapper','00:30'],
+  ['OH Bowler Lunge','00:30'],
+  ['90-90 Transitions','00:30'],
+  ['Extreme Climber Push-ups','00:30'],
+  ['Hamstring Bridge','00:30']
+];
+
+const zones=[
+  {z:'Zona 1',ex:'25x DB Thrusters',clock:true},
+  {z:'Zone 2',ex:'Max m Run @ RPE 8',clock:false},
+  {z:'Zone 3',ex:'Max m Overhand Sled Push',clock:false},
+  {z:'Zona 4',ex:'Reps máx. Air Squats @ RPE 7',clock:false},
+  {z:'Zone 5',ex:'Reps máx. DB Renegade Row',clock:false},
+  {z:'Zona 6',ex:'Reps máx. KB High Pull to OH Press',clock:false},
+  {z:'Zona 7',ex:'Reps máx. Sandbag OH Forward Lunge',clock:false},
+  {z:'Zona 8',ex:'Reps máx. Wallball Pullover Situp',clock:false}
+];
+
+const coolItems=[
+  ['Respiração diafragmática & FC','01:00'],
+  ['Mobilidade de quadril & tornozelo','01:00'],
+  ['Cadeia posterior & lombar','01:00'],
+  ['Abertura torácica & ombros','01:00']
+];
+
+const timers={
+  3:{durations:[30,10],count:5,round:0,phase:0,rem:30,running:false,label:'Aquecimento 30s/10s ×5'},
+  4:{durations:[1500],count:1,round:0,phase:0,rem:1500,running:false,label:'Corrida Comprometida 25:00'},
+  5:{durations:[1200],count:1,round:0,phase:0,rem:1200,running:false,label:'O Desafio Final 20:00'},
+  6:{durations:[240],count:1,round:0,phase:0,rem:240,running:false,label:'Desaceleração 04:00'}
+};
+
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function beep(){if(!sound)return;try{const C=window.AudioContext||window.webkitAudioContext;const a=new C(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=780;g.gain.value=.06;o.start();o.stop(a.currentTime+.14);o.onended=()=>a.close()}catch(e){}}
+function stop(){if(clock){clearInterval(clock);clock=null}Object.values(timers).forEach(t=>t.running=false)}
+
+function renderWarm(){
+  const t=timers[3];
+  $('warmRound').textContent=`SÉRIE ${t.round+1}/${t.count}`;
+  $('warmList').innerHTML=warmItems.map((it,i)=>{
+    const cls=t.running&&t.phase===0&&i===(t.round%warmItems.length)?'active':(i<(t.round%warmItems.length)?'done':'');
+    return `<div class="row-item ${cls}"><span class="row-idx">0${i+1}</span><span class="row-title">${it[0]}</span><span class="row-meta">${it[1]}</span></div>`;
+  }).join('');
+}
+
+function renderCool(){
+  $('coolList').innerHTML=coolItems.map((it,i)=>
+    `<div class="row-item"><span class="row-idx">0${i+1}</span><span class="row-title">${it[0]}</span><span class="row-meta">${it[1]}</span></div>`
+  ).join('');
+}
+
+function renderZones(){
+  const shift=(cycle-1)%zones.length;
+  $('cycleLabel').textContent=`GIRO #${cycle}`;
+  $('zonesBoard').innerHTML=zones.map((z,i)=>{
+    const item=zones[(i+shift)%zones.length];
+    return `<div class="zone-tile ${item.clock?'clock':''} ${i===0?'selected':''}">
+      <div class="zone-top"><span>${item.z}</span><span>${item.clock?'⏱ CRONÔMETRO':'RODÍZIO'}</span></div>
+      <div class="zone-ex">${item.ex}</div>
+      <div class="zone-sub">POSIÇÃO ${i+1} DO GIRO</div>
+    </div>`;
+  }).join('');
+}
+
+function renderScoreboard(){
+  const maxVal=Math.max(...scores);
+  $('scoreboard').innerHTML=TEAMS.map((name,i)=>{
+    const pts=scores[i];
+    const pips=Array.from({length:MAX_PTS},(_,p)=>`<span class="pip ${p<pts?'on':''}"></span>`).join('');
+    const leader=pts>0 && pts===maxVal ? 'leader' : '';
+    return `<div class="team-board ${leader}">
+      <div class="team-head"><h3>${name}</h3><span class="kicker">${pts>=MAX_PTS?'META 10/10':'META 10'}</span></div>
+      <div class="team-pts">${pts}</div>
+      <div class="pips">${pips}</div>
+      <div class="team-actions">
+        <button type="button" class="btn" onclick="window.__adj(${i},-1)">−</button>
+        <button type="button" class="btn go" onclick="window.__adj(${i},1)">+1 PT</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+window.__adj=(i,d)=>{scores[i]=Math.max(0,Math.min(MAX_PTS,scores[i]+d));renderScoreboard()};
+
+function renderTeams(){
+  const n=Number($('athletes').value);
+  const count=4;
+  const base=Math.floor(n/count),rem=n%count;
+  $('teamStatus').textContent=`${n} ATLETAS • 4 EQUIPES (LAST TEAM STANDING) • META 10 PTS NO DESAFIO`;
+  $('teamCards').innerHTML=TEAMS.map((name,i)=>{
+    const size=base+(i<rem?1:0);
+    return `<div class="team-card"><h3>${name}</h3><div>${size} atleta${size===1?'':'s'}</div><div class="kicker" style="margin-top:8px">INÍCIO: ${zones[(i*2)%zones.length].z}</div></div>`;
+  }).join('');
+}
+
+function syncRail(){
+  const t=timers[page];
+  $('pageCount').textContent=`${page+1} / 7`;
+  $('prevBtn').disabled=page===0;
+  $('nextBtn').disabled=page===6;
+  if(!t){
+    $('railTag').textContent='PAINEL GERAL';
+    $('phaseLabel').textContent='● BRIEFING';
+    $('digits').textContent='52:00';
+    $('barFill').style.width='100%';
+    $('timerBox').classList.remove('rest');
+    $('railMeta').textContent='Tempo total estimado: 3m + 25m + 20m + 4m.';
+    $('startBtn').disabled=$('pauseBtn').disabled=$('resetBtn').disabled=true;
+    return;
+  }
+  const isRest=t.phase===1;
+  const base=t.durations[t.phase]||1;
+  $('railTag').textContent=t.label.toUpperCase();
+  $('timerBox').classList.toggle('rest',isRest);
+  $('phaseLabel').textContent=isRest?'● DESCANSO':'● TRABALHO';
+  $('digits').textContent=fmt(t.rem);
+  $('barFill').style.width=Math.max(0,Math.min(100,t.rem/base*100))+'%';
+  $('railMeta').textContent=`Série ${t.round+1}/${t.count} • ${t.running?'Rodando':'Pausado'}`;
+  $('startBtn').disabled=t.running;
+  $('pauseBtn').disabled=!t.running;
+  $('resetBtn').disabled=false;
+}
+
+function go(p){
+  if(p<0||p>6)return;
+  stop();
+  page=p;
+  document.querySelectorAll('.view').forEach((v,i)=>v.classList.toggle('active',i===page));
+  document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('active',i===page));
+  if(page===3)renderWarm();
+  if(page===4)renderZones();
+  if(page===5)renderScoreboard();
+  if(page===6)renderCool();
+  syncRail();
+}
+
+function nextPhase(t){
+  if(t.phase<t.durations.length-1){t.phase++;t.rem=t.durations[t.phase];beep();return}
+  t.phase=0;t.round++;
+  if(t.round>=t.count){t.round=t.count-1;t.rem=0;stop();beep();if(autoNext&&page<6)setTimeout(()=>go(page+1),120);return}
+  t.rem=t.durations[0];beep();
+}
+
+function tick(){
+  const t=timers[page];
+  if(!t||!t.running)return;
+  const now=performance.now(),dt=(now-last)/1000;last=now;
+  t.rem-=dt;
+  while(t.rem<=0&&t.running){const ov=-t.rem;nextPhase(t);if(!t.running)break;t.rem-=ov}
+  if(page===3)renderWarm();
+  syncRail();
+}
+
+$('startBtn').onclick=()=>{const t=timers[page];if(!t)return;stop();if(t.rem<=0){t.round=0;t.phase=0;t.rem=t.durations[0]}t.running=true;last=performance.now();clock=setInterval(tick,100);syncRail()};
+$('pauseBtn').onclick=()=>{stop();syncRail()};
+$('resetBtn').onclick=()=>{const t=timers[page];if(!t)return;stop();t.round=0;t.phase=0;t.rem=t.durations[0];if(page===3)renderWarm();syncRail()};
+$('autoBtn').onclick=()=>{autoNext=!autoNext;$('autoBtn').textContent='AUTO '+(autoNext?'ON':'OFF')};
+$('nextCycle').onclick=()=>{cycle++;beep();renderZones()};
+$('resetCycle').onclick=()=>{cycle=1;renderZones()};
+$('resetScores').onclick=()=>{scores=[0,0,0,0];renderScoreboard()};
+$('prevBtn').onclick=()=>go(page-1);
+$('nextBtn').onclick=()=>go(page+1);
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(Number(b.dataset.go)));
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent='◖ SOM '+(sound?'ON':'OFF');if(sound)beep()};
+$('fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.()};
+$('back').onclick=()=>history.length>1?history.back():location.href='index.html';
+for(let n=4;n<=40;n++)$('athletes').add(new Option(n,n));
+$('athletes').value='24';$('athletes').onchange=renderTeams;
+const logo=$('ciaLogo');let tried=false;
+logo.onerror=()=>{if(!tried){tried=true;logo.src='../logo-cia.png'}else{logo.style.display='none';document.querySelector('.fallback').style.display='block'}};
+renderTeams();renderWarm();renderZones();renderScoreboard();renderCool();syncRail();
+})();
+</script>
+</body>
+</html>
