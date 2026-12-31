@@ -34,7 +34,7 @@
       <div class="metric"><b>~18:00</b>DESAFIO KCAL</div>
       <div class="metric"><b>05:00</b>COOLDOWN</div>
     </div>
-    <p class="note">Partner Work 5× (06:00 Work / 01:00 Rest) • Desafio: 2 Equipes de 16 • 8 Rodadas (01:00 Work / 00:10 Switch) + 00:30 Troca de Lado (2 Rodadas)</p>
+    <p class="note">Partner Work 5× (06:00 Work / 01:00 Rest) • Desafio: 2 Equipes de 16 • 8 Rodadas (00:30 Work / 00:10 Switch) + 00:30 Troca de Lado (2 Rodadas)</p>
   </div>
 </section>
 
@@ -49,12 +49,12 @@
 <section class="view" data-page="5">
   <div class="sectiontag">DESAFIO EM EQUIPES • 2 × 16 ATLETAS</div>
   <div class="sectiontitle">MAX KCAL BATTLE • REMO + SKI (2 RODADAS)</div>
-  <div class="challengeheadline">01:00 TRABALHO • 00:10 TROCA • 8 RODADAS/LADO</div>
+  <div class="challengeheadline">00:30 TRABALHO • 00:10 TROCA • 8 RODADAS/LADO</div>
   <div class="challengedesc">4 REMOS + 4 SKIERGS (8 ATLETAS ATIVOS/MIN) • 00:30 RESPIRAR & TROCAR DE LADO ENTRE AS RODADAS</div>
   <div class="timerbox" id="timerchallenge">
-    <div class="phase" id="challengephase">● TRABALHO (01:00)</div>
+    <div class="phase" id="challengephase">● TRABALHO (00:30)</div>
     <div class="sub" id="challengelabel">RODADA 1/2 • GIRO 1/8 • EQUIPE A: SKI / EQUIPE B: REMO</div>
-    <div class="digits" id="challengedigits">01:00</div>
+    <div class="digits" id="challengedigits">00:30</div>
     <div class="bar"><div class="barfill" id="challengebar"></div></div>
     <div class="sub" id="challengeremain">PRÓXIMO: 00:10 TROCA</div>
   </div>
@@ -122,7 +122,7 @@
     <button type="button" class="btn go" id="swapSideBtn">⇄ TROCAR LADO (RODADA 1/2)</button>
     <button type="button" class="btn reset" id="resetKcalBtn">ZERAR KCAL & PONTOS</button>
   </div>
-  <p class="hint">Sequência automática do cronômetro: 8 giros de 01:00 trabalho + 00:10 troca (Rodada 1) → 00:30 respirar & trocar de lado → 8 giros de 01:00 trabalho + 00:10 troca (Rodada 2).</p>
+  <p class="hint">Sequência automática do cronômetro: 8 giros de 00:30 trabalho + 00:10 troca (Rodada 1) → 00:30 respirar & trocar de lado → 8 giros de 01:00 trabalho + 00:10 troca (Rodada 2).</p>
 </section>
 
 <section class="view" data-page="6"><div class="roundinfo"><div><div class="sectiontag">DESAQUECIMENTO</div><div class="sectiontitle">COOL-DOWN & RECOVERY • 5 MIN</div></div></div><div class="coolcards" id="coolcards"></div><div class="timerbox" id="timercool"><div class="phase" id="coolphase">● RECUPERAÇÃO</div><div class="sub" id="coollabel">ROUND 1/5 • Caminhada leve / respiração</div><div class="digits" id="cooldigits">01:00</div><div class="bar"><div class="barfill" id="coolbar"></div></div></div></section>
@@ -145,12 +145,12 @@ const partnerZones=[
   {z:'Zona 5',p1:'20x Sandbag Split Squat Front Rack',p2:'DB Bent Over Rows'}
 ];
 
-// Desafio: 2 rodadas de 8 giros (01:00 work + 00:10 switch), com 00:30 de troca de lado entre as rodadas
+// Desafio: 2 rodadas de 8 giros (00:30 work + 00:10 switch), com 00:30 de troca de lado entre as rodadas
 const challSteps=(()=>{
   const arr=[];
   for(let r=1;r<=2;r++){
     for(let g=1;g<=8;g++){
-      arr.push({dur:60,type:'work',round:r,gyro:g,label:`RODADA ${r}/2 • GIRO ${g}/8 • 01:00 KCAL`});
+      arr.push({dur:30,type:'work',round:r,gyro:g,label:`RODADA ${r}/2 • GIRO ${g}/8 • 01:00 KCAL`});
       if(g<8){
         arr.push({dur:10,type:'switch',round:r,gyro:g,label:`RODADA ${r}/2 • TROCA ${g}/8 • 00:10`});
       }
