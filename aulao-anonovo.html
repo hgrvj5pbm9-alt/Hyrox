@@ -61,10 +61,10 @@
     <div class="grid four" style="width:min(900px,100%)">
       <div class="metric"><b>03:00</b>AQUECIMENTO</div>
       <div class="metric"><b>42:00</b>OUTPUT UNDER DURESS</div>
-      <div class="metric"><b>02:00</b>DESAFIO FLEXÕES</div>
+      <div class="metric"><b>02:00</b>DESAFIO </div>
       <div class="metric"><b>05:00</b>COOLDOWN</div>
     </div>
-    <p class="note">Warm up 30s/10s x5 • Main 2x (20:00 Work / 02:00 Rest) • Desafio: Máx. Flexões em 2 min</p>
+    <p class="note">Warm up 30s/10s x5 • Main 2x (22:00 Work / 02:30 Rest) • Desafio: Máx. Flexões em 2 min</p>
   </div>
 </section>
 <section class="view" data-page="1"><div class="titleline"><div><div class="kicker">AULA DE ANO NOVO • STUDIO 5</div><h1>AULA DE ANO NOVO – TS</h1></div><div class="badges"><span class="badge">ANO NOVO ✨</span><span class="badge">OUTPUT UNDER DURESS</span><span class="badge">STUDIO 5</span><span class="badge">1–40 ATLETAS</span></div></div><div class="sectiontag">ORIENTAÇÕES DO COACH</div><div class="grid three" style="margin-top:10px"><div class="card info"><div class="eyebrow">INTENSIDADE</div><div class="big">RPE 6–8</div><p>Ritmo controlado nas estações (RPE 6–8) com foco em constância durante os blocos de 20 minutos.</p></div><div class="card info"><div class="eyebrow">FORMATO</div><div class="big">INTERVALS</div><p>2 rounds de 20:00 trabalho / 02:00 descanso em equipes nas Zonas 1 e 2.</p></div><div class="card info"><div class="eyebrow">CAPACIDADE STUDIO 5</div><div class="big">1–40<br>ATLETAS</div><p>Distribuição automática de equipes na aba de rodízio conforme o número de atletas da aula.</p></div><div class="card info"><div class="eyebrow">AQUECIMENTO</div><div class="big">3 MIN</div><p>5 rounds de 30s trabalho / 10s descanso: Rotational Push-ups, Extreme Mountain Climbers, Cat-Cow, 90-90 Transitions e Good Mornings.</p></div><div class="card info"><div class="eyebrow">DESAFIO FINAL</div><div class="big">2 MIN</div><p>Máximo de flexões possíveis em 2 minutos. Placar contabiliza repetições por equipe (+1 / −1).</p></div><div class="card info"><div class="eyebrow">FLUXO</div><div class="big">LATERAL</div><p>Deslocamento pelas laterais; não cruzar a faixa central dos Sleds nem a área de arremesso de Wall Balls.</p></div></div></section>
@@ -99,18 +99,18 @@ const warm=[
 ];
 const cool=['Caminhada leve / respiração','Mobilidade de tornozelos','Alongamento de quadríceps','Mobilidade de quadril','Alongamento de ombros'];
 const zones=[
-  {name:'Z1 • EQUIPE 1',ex:'500m SkiErg',pacer:true,zone:1},
-  {name:'Z1 • EQUIPE 2',ex:'Wallballs @ RPE 7',pacer:false,zone:1},
-  {name:'Z1 • EQUIPE 3',ex:'Burpees Chest to Floor @ RPE 7',pacer:false,zone:1},
+  {name:'Z1 • EQUIPE 1',ex:'350m SkiErg',pacer:true,zone:1},
+  {name:'Z1 • EQUIPE 2',ex:'DB Thrusters @ RPE 7',pacer:false,zone:1},
+  {name:'Z1 • EQUIPE 3',ex:'Overhand Sled Push @ RPE 7',pacer:false,zone:1},
   {name:'Z1 • EQUIPE 4',ex:'KB Pullover Situp @ RPE 7 (Max kg)',pacer:false,zone:1},
-  {name:'Z2 • EQUIPE 1',ex:'500m RowErg',pacer:true,zone:2},
-  {name:'Z2 • EQUIPE 2',ex:'Run @ RPE 8',pacer:false,zone:2},
-  {name:'Z2 • EQUIPE 3',ex:'Broad Jumps @ RPE 6',pacer:false,zone:2},
-  {name:'Z2 • EQUIPE 4',ex:'DB Racked Lunge @ RPE 7 (Max kg)',pacer:false,zone:2}
+  {name:'Z2 • EQUIPE 1',ex:'350m RowErg',pacer:true,zone:2},
+  {name:'Z2 • EQUIPE 2',ex:'Burpees Chest to Floor @ RPE 6',pacer:false,zone:2},
+  {name:'Z2 • EQUIPE 3',ex:'Run @ RPE 7',pacer:false,zone:2},
+  {name:'Z2 • EQUIPE 4',ex:'DB Goblet Kneel to Stand @ RPE 7 (Max kg)',pacer:false,zone:2}
 ];
 const defs={
   warm:{durations:[30,10],count:5,round:0,phase:0,remaining:30,running:false},
-  main:{durations:[1200,120],count:2,round:0,phase:0,remaining:1200,running:false},
+  main:{durations:[1320,150],count:2,round:0,phase:0,remaining:1200,running:false},
   challenge:{durations:[120],count:1,round:0,phase:0,remaining:120,running:false},
   cool:{durations:[60],count:5,round:0,phase:0,remaining:60,running:false}
 };
